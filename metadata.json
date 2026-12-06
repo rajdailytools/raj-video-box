@@ -1,0 +1,6 @@
+{
+  "name": "RajVideoBox",
+  "description": "Powerful Video Tools. Made Simple. Compress, convert, edit, resize, and inspect videos directly in your browser with RajVideoBox, part of RajToolBox Network.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

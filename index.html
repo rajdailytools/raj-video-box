@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RajVideoBox – Powerful Online Video Tools Made Simple</title>
+    <meta
+      name="description"
+      content="Compress, convert, trim, crop, resize, and inspect videos directly in your browser with RajVideoBox. 25 free, private online video tools by Raj Singh."
+    />
+    <link rel="canonical" href="https://rajvideobox.online/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#7C3AED" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="RajVideoBox" />
+    <meta property="og:url" content="https://rajvideobox.online/" />
+    <meta property="og:title" content="RajVideoBox – Powerful Online Video Tools Made Simple" />
+    <meta
+      property="og:description"
+      content="Compress, convert, trim, crop, resize, and inspect videos directly in your browser with RajVideoBox. 25 free, private online video tools."
+    />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="RajVideoBox – Powerful Online Video Tools Made Simple" />
+    <meta
+      name="twitter:description"
+      content="Compress, convert, trim, crop, resize, and inspect videos directly in your browser with RajVideoBox."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('rajvideobox-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[#FAF9FF] text-[#171426] dark:bg-[#100D1B] dark:text-[#F4F2FA] antialiased selection:bg-[#7C3AED]/20 selection:text-[#7C3AED] dark:selection:bg-[#A855F7]/30 dark:selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
