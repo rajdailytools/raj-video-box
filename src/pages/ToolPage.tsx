@@ -1,6 +1,11 @@
 import { ChevronDown, ChevronRight } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import {
+  AdsterraBanner300x250,
+  AdsterraBanner320x50,
+  useIsDesktopViewport,
+} from '../components/AdsterraAds';
 import { ToolCard } from '../components/ToolCard';
 import { ToolIcon } from '../components/ToolIcon';
 import { getCategoryBySlug } from '../data/categories';
@@ -20,6 +25,7 @@ export function ToolPage({ onRecordRecent }: ToolPageProps) {
   const { slug = '' } = useParams();
   const tool = getToolBySlug(slug);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const isDesktop = useIsDesktopViewport(1024);
 
   useEffect(() => {
     if (tool) {
@@ -150,57 +156,73 @@ export function ToolPage({ onRecordRecent }: ToolPageProps) {
         <ToolRenderer key={tool.slug} slug={tool.slug} />
       </section>
 
-      {/* How to Use & How It Works */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-2">
-        <section className="lg:col-span-7 space-y-5">
-          <h2 className="text-2xl font-bold tracking-tight text-[#171426] dark:text-[#F4F2FA]">
-            How to Use {tool.name}
-          </h2>
-          <ol className="space-y-4">
-            {tool.howToUse.map((step, idx) => (
-              <li key={idx} className="flex items-start gap-4">
-                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#7C3AED]/10 dark:bg-[#7C3AED]/20 font-mono text-xs font-bold text-[#7C3AED] dark:text-[#C084FC] shrink-0 mt-0.5">
-                  {String(idx + 1).padStart(2, '0')}
-                </span>
-                <p className="text-sm sm:text-[15px] leading-relaxed text-[#524E66] dark:text-[#C4BFE0]">
-                  {step}
-                </p>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section className="lg:col-span-5 space-y-6">
-          <div className="space-y-2.5">
+      {/* How to Use & How It Works + Desktop Right Sidebar Ad */}
+      <div className="flex flex-col lg:flex-row lg:items-start gap-8 lg:gap-10 pt-2">
+        <div className="flex-1 min-w-0 grid grid-cols-1 md:grid-cols-12 gap-8">
+          <section className="md:col-span-7 space-y-5">
             <h2 className="text-2xl font-bold tracking-tight text-[#171426] dark:text-[#F4F2FA]">
-              How It Works
+              How to Use {tool.name}
             </h2>
-            <p className="text-sm sm:text-[15px] leading-relaxed text-[#524E66] dark:text-[#C4BFE0]">
-              {tool.howItWorks}
-            </p>
-          </div>
+            <ol className="space-y-4">
+              {tool.howToUse.map((step, idx) => (
+                <li key={idx} className="flex items-start gap-4">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#7C3AED]/10 dark:bg-[#7C3AED]/20 font-mono text-xs font-bold text-[#7C3AED] dark:text-[#C084FC] shrink-0 mt-0.5">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <p className="text-sm sm:text-[15px] leading-relaxed text-[#524E66] dark:text-[#C4BFE0]">
+                    {step}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </section>
 
-          <div className="rounded-2xl border border-[#EAE7F2] dark:border-[#2B2542] bg-[#FAF9FF] dark:bg-[#141022] p-5 space-y-2.5">
-            <p className="text-xs font-semibold text-[#7C3AED] dark:text-[#C084FC]">
-              Practical Example · {tool.example.title}
-            </p>
-            <div className="space-y-1 font-mono text-xs tabular-nums">
-              <p className="text-[#77738A] dark:text-[#A7A2BD]">
-                Input: <span className="text-[#171426] dark:text-[#F4F2FA]">{tool.example.inputSummary}</span>
-              </p>
-              <p className="text-[#77738A] dark:text-[#A7A2BD]">
-                Output:{' '}
-                <span className="font-semibold text-[#171426] dark:text-[#F4F2FA]">
-                  {tool.example.outputSummary}
-                </span>
+          <section className="md:col-span-5 space-y-6">
+            <div className="space-y-2.5">
+              <h2 className="text-2xl font-bold tracking-tight text-[#171426] dark:text-[#F4F2FA]">
+                How It Works
+              </h2>
+              <p className="text-sm sm:text-[15px] leading-relaxed text-[#524E66] dark:text-[#C4BFE0]">
+                {tool.howItWorks}
               </p>
             </div>
-            <p className="text-xs leading-relaxed text-[#77738A] dark:text-[#A7A2BD] pt-1">
-              {tool.example.notes}
-            </p>
+
+            <div className="rounded-2xl border border-[#EAE7F2] dark:border-[#2B2542] bg-[#FAF9FF] dark:bg-[#141022] p-5 space-y-2.5">
+              <p className="text-xs font-semibold text-[#7C3AED] dark:text-[#C084FC]">
+                Practical Example · {tool.example.title}
+              </p>
+              <div className="space-y-1 font-mono text-xs tabular-nums">
+                <p className="text-[#77738A] dark:text-[#A7A2BD]">
+                  Input: <span className="text-[#171426] dark:text-[#F4F2FA]">{tool.example.inputSummary}</span>
+                </p>
+                <p className="text-[#77738A] dark:text-[#A7A2BD]">
+                  Output:{' '}
+                  <span className="font-semibold text-[#171426] dark:text-[#F4F2FA]">
+                    {tool.example.outputSummary}
+                  </span>
+                </p>
+              </div>
+              <p className="text-xs leading-relaxed text-[#77738A] dark:text-[#A7A2BD] pt-1">
+                {tool.example.notes}
+              </p>
+            </div>
+          </section>
+        </div>
+
+        {/* Desktop Right Sidebar: 300x250_1 */}
+        {isDesktop && (
+          <div className="w-[300px] shrink-0 lg:sticky lg:top-24">
+            <AdsterraBanner300x250 />
           </div>
-        </section>
+        )}
       </div>
+
+      {/* Mobile & Tablet Content Placement: 320x50_1 */}
+      {!isDesktop && (
+        <div className="py-2">
+          <AdsterraBanner320x50 />
+        </div>
+      )}
 
       {/* Tool-Specific FAQ */}
       <section className="space-y-5 pt-4 border-t border-[#EAE7F2] dark:border-[#2B2542]">

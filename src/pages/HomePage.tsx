@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ResponsiveContentAd } from '../components/AdsterraAds';
 import { ToolCard } from '../components/ToolCard';
 import { ToolIcon } from '../components/ToolIcon';
 import { CATEGORIES, CategorySlug, getCategoryBySlug } from '../data/categories';
@@ -451,6 +452,11 @@ export function HomePage({ recentSlugs }: HomePageProps) {
           ))}
         </div>
       </section>
+
+      {/* Responsive Advertisement Slot between All Tools and Informational Sections */}
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-14 sm:pt-16">
+        <ResponsiveContentAd />
+      </div>
 
       {/* 7. WHY CHOOSE RAJVIDEOBOX? (Featuring Visual 2) */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-20 sm:pt-28">

@@ -1,6 +1,7 @@
 import { AlertCircle, CheckCircle2, Info, Send } from 'lucide-react';
 import { FormEvent, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { AdsterraBanner320x50 } from '../components/AdsterraAds';
 import { buildBreadcrumbSchema, useSeo } from '../hooks/useSeo';
 
 // /about
@@ -61,8 +62,12 @@ export function AboutPage() {
             tools that respect users’ time, devices, and privacy.
           </p>
         </section>
+      </div>
 
-        <section className="space-y-3 pt-4 border-t border-[#EAE7F2] dark:border-[#2B2542]">
+      <AdsterraBanner320x50 />
+
+      <div className="rounded-3xl border border-[#EAE7F2] dark:border-[#2B2542] bg-white dark:bg-[#181428] p-6 sm:p-10 space-y-6 text-sm sm:text-base leading-relaxed text-[#524E66] dark:text-[#C4BFE0]">
+        <section className="space-y-3">
           <h2 className="text-xl font-bold text-[#171426] dark:text-[#F4F2FA]">
             Local-First Browser Processing
           </h2>
