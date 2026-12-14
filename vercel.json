@@ -3,19 +3,6 @@
   "framework": "vite",
   "outputDirectory": "dist",
   "trailingSlash": false,
-  "redirects": [
-    {
-      "source": "/:path(.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.rajvideobox.online"
-        }
-      ],
-      "destination": "https://rajvideobox.online/:path",
-      "permanent": true
-    }
-  ],
   "rewrites": [
     { "source": "/all-tools", "destination": "/index.html" },
     { "source": "/categories", "destination": "/index.html" },
