@@ -95,11 +95,12 @@ export function CategoryDetailPage() {
   const category = getCategoryBySlug(slug);
 
   useSeo({
-    title: category ? category.seoTitle : 'Category Not Found | RajVideoBox',
+    title: category ? category.seoTitle : '404 – Category Not Found | RajVideoBox',
     description: category
       ? category.seoDescription
-      : 'Browse all online video tool categories on RajVideoBox.',
-    canonicalPath: category ? `/category/${category.slug}` : '/categories',
+      : 'The requested video tool category does not exist on RajVideoBox.',
+    canonicalPath: category ? `/category/${category.slug}` : '',
+    robots: category ? 'index, follow' : 'noindex, nofollow',
     jsonLd: category
       ? [
           buildBreadcrumbSchema([

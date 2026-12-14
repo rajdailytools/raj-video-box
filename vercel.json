@@ -1,0 +1,99 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "outputDirectory": "dist",
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.rajvideobox.online"
+        }
+      ],
+      "destination": "https://rajvideobox.online/:path",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    { "source": "/all-tools", "destination": "/index.html" },
+    { "source": "/categories", "destination": "/index.html" },
+    { "source": "/about", "destination": "/index.html" },
+    { "source": "/contact", "destination": "/index.html" },
+    { "source": "/privacy-policy", "destination": "/index.html" },
+    { "source": "/terms-and-conditions", "destination": "/index.html" },
+    { "source": "/disclaimer", "destination": "/index.html" },
+    { "source": "/category/video-compressors", "destination": "/index.html" },
+    { "source": "/category/video-converters", "destination": "/index.html" },
+    { "source": "/category/video-editors", "destination": "/index.html" },
+    { "source": "/category/video-resizers", "destination": "/index.html" },
+    { "source": "/category/video-utilities", "destination": "/index.html" },
+    { "source": "/category/social-media-video-tools", "destination": "/index.html" },
+    { "source": "/category/audio-and-video-tools", "destination": "/index.html" },
+    { "source": "/category/video-information-tools", "destination": "/index.html" },
+    { "source": "/tools/video-compressor", "destination": "/index.html" },
+    { "source": "/tools/mp4-compressor", "destination": "/index.html" },
+    { "source": "/tools/video-size-reducer", "destination": "/index.html" },
+    { "source": "/tools/video-bitrate-calculator", "destination": "/index.html" },
+    { "source": "/tools/video-converter", "destination": "/index.html" },
+    { "source": "/tools/mp4-to-mov", "destination": "/index.html" },
+    { "source": "/tools/mov-to-mp4", "destination": "/index.html" },
+    { "source": "/tools/video-to-gif", "destination": "/index.html" },
+    { "source": "/tools/video-to-mp3", "destination": "/index.html" },
+    { "source": "/tools/video-to-webm", "destination": "/index.html" },
+    { "source": "/tools/video-trimmer", "destination": "/index.html" },
+    { "source": "/tools/video-cutter", "destination": "/index.html" },
+    { "source": "/tools/video-merger", "destination": "/index.html" },
+    { "source": "/tools/video-cropper", "destination": "/index.html" },
+    { "source": "/tools/video-rotator", "destination": "/index.html" },
+    { "source": "/tools/video-speed-changer", "destination": "/index.html" },
+    { "source": "/tools/video-thumbnail-extractor", "destination": "/index.html" },
+    { "source": "/tools/youtube-video-resizer", "destination": "/index.html" },
+    { "source": "/tools/instagram-video-resizer", "destination": "/index.html" },
+    { "source": "/tools/tiktok-video-resizer", "destination": "/index.html" },
+    { "source": "/tools/video-aspect-ratio-calculator", "destination": "/index.html" },
+    { "source": "/tools/video-metadata-viewer", "destination": "/index.html" },
+    { "source": "/tools/video-duration-calculator", "destination": "/index.html" },
+    { "source": "/tools/video-frame-rate-calculator", "destination": "/index.html" },
+    { "source": "/tools/video-resolution-checker", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(index|404)\\.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/sitemap.xml",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/robots.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    }
+  ]
+}

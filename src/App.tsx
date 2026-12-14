@@ -4,6 +4,7 @@ import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { SearchModal } from './components/SearchModal';
 import { useRecentTools } from './hooks/useRecentTools';
+import { useSeo } from './hooks/useSeo';
 import { useTheme } from './hooks/useTheme';
 import { AllToolsPage } from './pages/AllToolsPage';
 import { CategoriesIndexPage, CategoryDetailPage } from './pages/CategoriesPage';
@@ -26,6 +27,13 @@ function ScrollToTop() {
 }
 
 function NotFoundPage() {
+  useSeo({
+    title: '404 – Page Not Found | RajVideoBox',
+    description: 'The requested page does not exist on RajVideoBox.',
+    canonicalPath: '',
+    robots: 'noindex, nofollow',
+  });
+
   return (
     <div className="mx-auto max-w-2xl px-4 sm:px-6 py-24 text-center space-y-4">
       <p className="font-mono text-sm font-bold text-[#7C3AED] dark:text-[#C084FC]">404</p>

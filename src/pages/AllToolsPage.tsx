@@ -1,5 +1,5 @@
 import { Clock, Search, Trash2, X } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ToolCard } from '../components/ToolCard';
 import { ToolIcon } from '../components/ToolIcon';
@@ -14,9 +14,13 @@ interface AllToolsPageProps {
 
 export function AllToolsPage({ recentSlugs, onClearRecent }: AllToolsPageProps) {
   const [searchParams, setSearchParams] = useSearchParams();
-  const initialQuery = searchParams.get('q') || '';
-  const [query, setQuery] = useState(initialQuery);
+  const urlQuery = searchParams.get('q') || '';
+  const [query, setQuery] = useState(urlQuery);
   const [selectedCategory, setSelectedCategory] = useState<'all' | CategorySlug>('all');
+
+  useEffect(() => {
+    setQuery(urlQuery);
+  }, [urlQuery]);
 
   useSeo({
     title: 'All 25 Online Video Tools – Directory | RajVideoBox',

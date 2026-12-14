@@ -37,11 +37,12 @@ export function ToolPage({ onRecordRecent }: ToolPageProps) {
   const category = tool ? getCategoryBySlug(tool.categorySlug) : undefined;
 
   useSeo({
-    title: tool ? tool.seoTitle : 'Tool Not Found | RajVideoBox',
+    title: tool ? tool.seoTitle : '404 – Tool Not Found | RajVideoBox',
     description: tool
       ? tool.seoDescription
-      : 'Explore 25 free, browser-based online video tools on RajVideoBox.',
-    canonicalPath: tool ? `/tools/${tool.slug}` : '/all-tools',
+      : 'The requested video tool does not exist on RajVideoBox.',
+    canonicalPath: tool ? `/tools/${tool.slug}` : '',
+    robots: tool ? 'index, follow' : 'noindex, nofollow',
     jsonLd: tool
       ? [
           buildBreadcrumbSchema([

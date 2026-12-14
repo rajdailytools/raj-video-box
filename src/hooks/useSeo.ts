@@ -5,6 +5,7 @@ export interface SeoConfig {
   description: string;
   canonicalPath: string;
   ogType?: 'website' | 'article';
+  robots?: string;
   jsonLd?: Record<string, unknown>[];
 }
 
@@ -20,14 +21,29 @@ function upsertMeta(selector: string, attrName: string, attrValue: string, conte
   el.setAttribute('content', content);
 }
 
-export function useSeo({ title, description, canonicalPath, ogType = 'website', jsonLd = [] }: SeoConfig) {
+export function useSeo({
+  title,
+  description,
+  canonicalPath,
+  ogType = 'website',
+  robots = 'index, follow',
+  jsonLd = [],
+}: SeoConfig) {
   useEffect(() => {
-    const cleanPath = canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`;
-    const canonicalUrl = `${SITE_ORIGIN}${cleanPath === '/' ? '/' : cleanPath}`;
+    const isNoIndex = robots.includes('noindex') || !canonicalPath;
+    const cleanPath = canonicalPath
+      ? canonicalPath.startsWith('/')
+        ? canonicalPath
+        : `/${canonicalPath}`
+      : '';
+    const canonicalUrl = cleanPath
+      ? `${SITE_ORIGIN}${cleanPath === '/' ? '/' : cleanPath}`
+      : `${SITE_ORIGIN}${window.location.pathname}`;
 
     document.title = title;
 
     upsertMeta('meta[name="description"]', 'name', 'description', description);
+    upsertMeta('meta[name="robots"]', 'name', 'robots', robots);
     upsertMeta('meta[property="og:title"]', 'property', 'og:title', title);
     upsertMeta('meta[property="og:description"]', 'property', 'og:description', description);
     upsertMeta('meta[property="og:type"]', 'property', 'og:type', ogType);
@@ -39,12 +55,16 @@ export function useSeo({ title, description, canonicalPath, ogType = 'website', 
     upsertMeta('meta[name="twitter:description"]', 'name', 'twitter:description', description);
 
     let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
+    if (isNoIndex) {
+      canonical?.remove();
+    } else {
+      if (!canonical) {
+        canonical = document.createElement('link');
+        canonical.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonical);
+      }
+      canonical.setAttribute('href', canonicalUrl);
     }
-    canonical.setAttribute('href', canonicalUrl);
 
     document.head
       .querySelectorAll('script[data-rvb-seo="true"]')
@@ -63,7 +83,7 @@ export function useSeo({ title, description, canonicalPath, ogType = 'website', 
         .querySelectorAll('script[data-rvb-seo="true"]')
         .forEach((node) => node.remove());
     };
-  }, [title, description, canonicalPath, ogType, JSON.stringify(jsonLd)]);
+  }, [title, description, canonicalPath, ogType, robots, JSON.stringify(jsonLd)]);
 }
 
 export function buildWebsiteSchema() {
