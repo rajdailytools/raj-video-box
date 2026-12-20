@@ -1,4 +1,5 @@
 import { CategorySlug } from './categories';
+import { NEW_TOOLS } from './newTools';
 
 export type ProcessingEngine = 'ffmpeg' | 'native-browser' | 'calculator';
 
@@ -22,6 +23,7 @@ export interface VideoToolMeta {
   categories: CategorySlug[];
   icon: string;
   popular?: boolean;
+  isNew?: boolean;
   engine: ProcessingEngine;
   supportedFormats?: string[];
   maxFileSizeMB?: number;
@@ -35,14 +37,14 @@ export interface VideoToolMeta {
   relatedSlugs: string[];
 }
 
-export const TOOLS: VideoToolMeta[] = [
+const EXISTING_TOOLS: VideoToolMeta[] = [
   // VIDEO COMPRESSION TOOLS (1–4)
   {
     slug: 'video-compressor',
     name: 'Video Compressor',
     shortDescription: 'Reduce video file sizes cleanly in your browser using CRF quality control and optional downscaling.',
-    categorySlug: 'video-compressors',
-    categories: ['video-compressors'],
+    categorySlug: 'video-compressor-tools',
+    categories: ['video-compressor-tools'],
     icon: 'Minimize2',
     popular: true,
     engine: 'ffmpeg',
@@ -89,8 +91,8 @@ export const TOOLS: VideoToolMeta[] = [
     slug: 'mp4-compressor',
     name: 'MP4 Compressor',
     shortDescription: 'Optimize MP4 recordings with H.264 faststart streaming flags, CRF tuning, and AAC audio control.',
-    categorySlug: 'video-compressors',
-    categories: ['video-compressors'],
+    categorySlug: 'video-compressor-tools',
+    categories: ['video-compressor-tools'],
     icon: 'FileVideo',
     popular: true,
     engine: 'ffmpeg',
@@ -132,8 +134,8 @@ export const TOOLS: VideoToolMeta[] = [
     slug: 'video-size-reducer',
     name: 'Video Size Reducer',
     shortDescription: 'Hit an exact target file size in megabytes for Discord (8 MB), WhatsApp (16 MB), or email (25 MB).',
-    categorySlug: 'video-compressors',
-    categories: ['video-compressors'],
+    categorySlug: 'video-compressor-tools',
+    categories: ['video-compressor-tools'],
     icon: 'HardDrive',
     popular: true,
     engine: 'ffmpeg',
@@ -175,8 +177,8 @@ export const TOOLS: VideoToolMeta[] = [
     slug: 'video-bitrate-calculator',
     name: 'Video Bitrate Calculator',
     shortDescription: 'Calculate exact video bitrate, bits-per-pixel, and encoding settings for any target file size and duration.',
-    categorySlug: 'video-compressors',
-    categories: ['video-compressors', 'video-utilities'],
+    categorySlug: 'video-compressor-tools',
+    categories: ['video-compressor-tools', 'video-metadata-information'],
     icon: 'Calculator',
     engine: 'calculator',
     seoTitle: 'Video Bitrate Calculator – Target Size & BPP Estimator | RajVideoBox',
@@ -217,8 +219,8 @@ export const TOOLS: VideoToolMeta[] = [
     slug: 'video-converter',
     name: 'Video Format Converter',
     shortDescription: 'Convert videos between MP4, WebM, MOV, MKV, and AVI directly inside your web browser.',
-    categorySlug: 'video-converters',
-    categories: ['video-converters'],
+    categorySlug: 'video-converter-tools',
+    categories: ['video-converter-tools'],
     icon: 'RefreshCw',
     popular: true,
     engine: 'ffmpeg',
@@ -260,8 +262,8 @@ export const TOOLS: VideoToolMeta[] = [
     slug: 'mp4-to-mov',
     name: 'MP4 to MOV Converter',
     shortDescription: 'Convert MP4 clips to Apple QuickTime MOV format with fast stream-copy or full re-encoding.',
-    categorySlug: 'video-converters',
-    categories: ['video-converters'],
+    categorySlug: 'video-converter-tools',
+    categories: ['video-converter-tools'],
     icon: 'ArrowRightLeft',
     engine: 'ffmpeg',
     supportedFormats: ['MP4', 'M4V'],
@@ -296,8 +298,8 @@ export const TOOLS: VideoToolMeta[] = [
     slug: 'mov-to-mp4',
     name: 'MOV to MP4 Converter',
     shortDescription: 'Convert iPhone and macOS QuickTime MOV recordings into universally compatible MP4 files.',
-    categorySlug: 'video-converters',
-    categories: ['video-converters'],
+    categorySlug: 'video-converter-tools',
+    categories: ['video-converter-tools'],
     icon: 'Film',
     popular: true,
     engine: 'ffmpeg',
@@ -333,8 +335,8 @@ export const TOOLS: VideoToolMeta[] = [
     slug: 'video-to-gif',
     name: 'Video to GIF Converter',
     shortDescription: 'Create crisp, smooth animated GIFs from video clips using two-pass custom color palettes.',
-    categorySlug: 'video-converters',
-    categories: ['video-converters', 'social-media-video-tools'],
+    categorySlug: 'video-converter-tools',
+    categories: ['video-converter-tools', 'gif-animation-tools', 'social-media-video-tools'],
     icon: 'Clapperboard',
     popular: true,
     engine: 'ffmpeg',
@@ -372,7 +374,7 @@ export const TOOLS: VideoToolMeta[] = [
     name: 'Video to MP3 Converter',
     shortDescription: 'Extract clean MP3 audio from lectures, podcasts, interviews, and music videos locally.',
     categorySlug: 'audio-and-video-tools',
-    categories: ['audio-and-video-tools', 'video-converters'],
+    categories: ['audio-and-video-tools', 'video-converter-tools'],
     icon: 'Music',
     popular: true,
     engine: 'ffmpeg',
@@ -408,8 +410,8 @@ export const TOOLS: VideoToolMeta[] = [
     slug: 'video-to-webm',
     name: 'Video to WebM Converter',
     shortDescription: 'Convert videos into lightweight, open-standard WebM format optimized for HTML5 websites.',
-    categorySlug: 'video-converters',
-    categories: ['video-converters'],
+    categorySlug: 'video-converter-tools',
+    categories: ['video-converter-tools'],
     icon: 'Globe',
     engine: 'ffmpeg',
     supportedFormats: ['MP4', 'MOV', 'MKV', 'AVI'],
@@ -446,8 +448,8 @@ export const TOOLS: VideoToolMeta[] = [
     slug: 'video-trimmer',
     name: 'Video Trimmer',
     shortDescription: 'Trim the start and end of any video with live preview scrubbers and precise timestamp controls.',
-    categorySlug: 'video-editors',
-    categories: ['video-editors'],
+    categorySlug: 'video-editing-tools',
+    categories: ['video-editing-tools'],
     icon: 'Scissors',
     popular: true,
     engine: 'ffmpeg',
@@ -484,8 +486,8 @@ export const TOOLS: VideoToolMeta[] = [
     slug: 'video-cutter',
     name: 'Video Cutter',
     shortDescription: 'Remove an unwanted middle section from a video or extract a clean standalone segment.',
-    categorySlug: 'video-editors',
-    categories: ['video-editors'],
+    categorySlug: 'video-editing-tools',
+    categories: ['video-editing-tools'],
     icon: 'Slice',
     engine: 'ffmpeg',
     supportedFormats: ['MP4', 'MOV', 'WebM', 'MKV'],
@@ -521,8 +523,8 @@ export const TOOLS: VideoToolMeta[] = [
     slug: 'video-merger',
     name: 'Video Merger',
     shortDescription: 'Combine multiple video clips in order into a single continuous MP4 file right in your browser.',
-    categorySlug: 'video-editors',
-    categories: ['video-editors'],
+    categorySlug: 'video-editing-tools',
+    categories: ['video-editing-tools'],
     icon: 'Layers',
     popular: true,
     engine: 'ffmpeg',
@@ -564,8 +566,8 @@ export const TOOLS: VideoToolMeta[] = [
     slug: 'video-cropper',
     name: 'Video Cropper',
     shortDescription: 'Crop video frames visually with aspect-ratio presets and exact X, Y, width, and height controls.',
-    categorySlug: 'video-editors',
-    categories: ['video-editors', 'video-resizers'],
+    categorySlug: 'video-editing-tools',
+    categories: ['video-editing-tools', 'video-resize-aspect-ratio'],
     icon: 'Crop',
     popular: true,
     engine: 'ffmpeg',
@@ -602,8 +604,8 @@ export const TOOLS: VideoToolMeta[] = [
     slug: 'video-rotator',
     name: 'Video Rotator',
     shortDescription: 'Fix sideways or upside-down clips by rotating 90°, 180°, 270°, or flipping horizontally and vertically.',
-    categorySlug: 'video-editors',
-    categories: ['video-editors'],
+    categorySlug: 'video-editing-tools',
+    categories: ['video-editing-tools'],
     icon: 'RotateCw',
     engine: 'ffmpeg',
     supportedFormats: ['MP4', 'MOV', 'WebM', 'MKV'],
@@ -638,8 +640,8 @@ export const TOOLS: VideoToolMeta[] = [
     slug: 'video-speed-changer',
     name: 'Video Speed Changer',
     shortDescription: 'Create smooth slow-motion (0.25x–0.75x) or fast timelapse clips (1.25x–4x) with synchronized audio.',
-    categorySlug: 'video-editors',
-    categories: ['video-editors', 'audio-and-video-tools'],
+    categorySlug: 'video-editing-tools',
+    categories: ['video-editing-tools', 'video-speed-tools', 'audio-and-video-tools'],
     icon: 'Gauge',
     engine: 'ffmpeg',
     supportedFormats: ['MP4', 'MOV', 'WebM', 'MKV'],
@@ -675,8 +677,8 @@ export const TOOLS: VideoToolMeta[] = [
     slug: 'video-thumbnail-extractor',
     name: 'Video Thumbnail Extractor',
     shortDescription: 'Capture sharp PNG, JPEG, or WebP still frames at any timestamp or generate a multi-frame storyboard.',
-    categorySlug: 'video-editors',
-    categories: ['video-editors', 'video-information-tools'],
+    categorySlug: 'video-editing-tools',
+    categories: ['video-editing-tools', 'thumbnail-cover-tools', 'video-metadata-information'],
     icon: 'Image',
     popular: true,
     engine: 'native-browser',
@@ -716,7 +718,7 @@ export const TOOLS: VideoToolMeta[] = [
     name: 'YouTube Video Resizer',
     shortDescription: 'Resize videos to YouTube 4K, 1080p, 720p (16:9), or YouTube Shorts (9:16) with smart crop or pad.',
     categorySlug: 'social-media-video-tools',
-    categories: ['social-media-video-tools', 'video-resizers'],
+    categories: ['social-media-video-tools', 'video-resize-aspect-ratio'],
     icon: 'Youtube',
     popular: true,
     engine: 'ffmpeg',
@@ -754,7 +756,7 @@ export const TOOLS: VideoToolMeta[] = [
     name: 'Instagram Video Resizer',
     shortDescription: 'Format videos for Instagram Reels (9:16), Feed Portrait (4:5), Square (1:1), and Landscape posts.',
     categorySlug: 'social-media-video-tools',
-    categories: ['social-media-video-tools', 'video-resizers'],
+    categories: ['social-media-video-tools', 'video-resize-aspect-ratio'],
     icon: 'Instagram',
     popular: true,
     engine: 'ffmpeg',
@@ -792,7 +794,7 @@ export const TOOLS: VideoToolMeta[] = [
     name: 'TikTok Video Resizer',
     shortDescription: 'Convert landscape or square clips into full-screen 9:16 vertical videos ready for TikTok.',
     categorySlug: 'social-media-video-tools',
-    categories: ['social-media-video-tools', 'video-resizers'],
+    categories: ['social-media-video-tools', 'video-resize-aspect-ratio'],
     icon: 'Smartphone',
     engine: 'ffmpeg',
     supportedFormats: ['MP4', 'MOV', 'WebM', 'MKV'],
@@ -829,7 +831,7 @@ export const TOOLS: VideoToolMeta[] = [
     name: 'Video Aspect Ratio Calculator',
     shortDescription: 'Compute simplified ratios, scale dimensions proportionally, and preview cinema & social frames.',
     categorySlug: 'social-media-video-tools',
-    categories: ['social-media-video-tools', 'video-resizers', 'video-utilities'],
+    categories: ['social-media-video-tools', 'video-resize-aspect-ratio', 'video-metadata-information'],
     icon: 'Ratio',
     engine: 'calculator',
     seoTitle: 'Video Aspect Ratio Calculator – Dimensions & Scaling | RajVideoBox',
@@ -865,8 +867,8 @@ export const TOOLS: VideoToolMeta[] = [
     slug: 'video-metadata-viewer',
     name: 'Video Metadata Viewer',
     shortDescription: 'Inspect file specs, container atoms, dimensions, duration, aspect ratio, and estimated bitrate locally.',
-    categorySlug: 'video-information-tools',
-    categories: ['video-information-tools', 'video-utilities'],
+    categorySlug: 'video-metadata-information',
+    categories: ['video-metadata-information'],
     icon: 'FileSearch',
     popular: true,
     engine: 'native-browser',
@@ -903,8 +905,8 @@ export const TOOLS: VideoToolMeta[] = [
     slug: 'video-duration-calculator',
     name: 'Video Duration Calculator',
     shortDescription: 'Sum or subtract multiple clip lengths, calculate total runtime, and preview speed-adjusted watch time.',
-    categorySlug: 'video-utilities',
-    categories: ['video-utilities'],
+    categorySlug: 'video-metadata-information',
+    categories: ['video-metadata-information'],
     icon: 'Clock',
     engine: 'calculator',
     seoTitle: 'Video Duration Calculator – Add Clip Lengths & Watch Time | RajVideoBox',
@@ -938,8 +940,8 @@ export const TOOLS: VideoToolMeta[] = [
     slug: 'video-frame-rate-calculator',
     name: 'Video Frame Rate Calculator',
     shortDescription: 'Convert frames to SMPTE timecode, calculate duration at any FPS, and plan slow-motion ratios.',
-    categorySlug: 'video-utilities',
-    categories: ['video-utilities'],
+    categorySlug: 'video-metadata-information',
+    categories: ['video-metadata-information'],
     icon: 'Activity',
     engine: 'calculator',
     seoTitle: 'Video Frame Rate Calculator – FPS, Timecode & Slow-Mo | RajVideoBox',
@@ -973,8 +975,8 @@ export const TOOLS: VideoToolMeta[] = [
     slug: 'video-resolution-checker',
     name: 'Video Resolution Checker',
     shortDescription: 'Check exact pixel dimensions, HD/Full HD/4K quality tier, orientation, and social platform readiness.',
-    categorySlug: 'video-information-tools',
-    categories: ['video-information-tools', 'video-utilities'],
+    categorySlug: 'video-metadata-information',
+    categories: ['video-metadata-information'],
     icon: 'MonitorCheck',
     engine: 'native-browser',
     supportedFormats: ['MP4', 'WebM', 'MOV', 'OGV'],
@@ -1008,6 +1010,8 @@ export const TOOLS: VideoToolMeta[] = [
   },
 ];
 
+export const TOOLS: VideoToolMeta[] = [...EXISTING_TOOLS, ...NEW_TOOLS];
+
 export function getToolBySlug(slug: string): VideoToolMeta | undefined {
   return TOOLS.find((t) => t.slug === slug);
 }
@@ -1018,4 +1022,15 @@ export function getToolsByCategory(categorySlug: CategorySlug): VideoToolMeta[] 
 
 export function getPopularTools(): VideoToolMeta[] {
   return TOOLS.filter((t) => t.popular);
+}
+
+export function getNewTools(): VideoToolMeta[] {
+  return TOOLS.filter((t) => t.isNew);
+}
+
+export function getFeaturedTools(): VideoToolMeta[] {
+  const order = ['video-trimmer', 'video-merger', 'video-to-gif', 'youtube-video-resizer'];
+  return order
+    .map((slug) => TOOLS.find((t) => t.slug === slug))
+    .filter((t): t is VideoToolMeta => Boolean(t));
 }

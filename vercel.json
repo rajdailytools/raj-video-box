@@ -4,46 +4,334 @@
   "outputDirectory": "dist",
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/all-tools", "destination": "/index.html" },
-    { "source": "/categories", "destination": "/index.html" },
-    { "source": "/about", "destination": "/index.html" },
-    { "source": "/contact", "destination": "/index.html" },
-    { "source": "/privacy-policy", "destination": "/index.html" },
-    { "source": "/terms-and-conditions", "destination": "/index.html" },
-    { "source": "/disclaimer", "destination": "/index.html" },
-    { "source": "/category/video-compressors", "destination": "/index.html" },
-    { "source": "/category/video-converters", "destination": "/index.html" },
-    { "source": "/category/video-editors", "destination": "/index.html" },
-    { "source": "/category/video-resizers", "destination": "/index.html" },
-    { "source": "/category/video-utilities", "destination": "/index.html" },
-    { "source": "/category/social-media-video-tools", "destination": "/index.html" },
-    { "source": "/category/audio-and-video-tools", "destination": "/index.html" },
-    { "source": "/category/video-information-tools", "destination": "/index.html" },
-    { "source": "/tools/video-compressor", "destination": "/index.html" },
-    { "source": "/tools/mp4-compressor", "destination": "/index.html" },
-    { "source": "/tools/video-size-reducer", "destination": "/index.html" },
-    { "source": "/tools/video-bitrate-calculator", "destination": "/index.html" },
-    { "source": "/tools/video-converter", "destination": "/index.html" },
-    { "source": "/tools/mp4-to-mov", "destination": "/index.html" },
-    { "source": "/tools/mov-to-mp4", "destination": "/index.html" },
-    { "source": "/tools/video-to-gif", "destination": "/index.html" },
-    { "source": "/tools/video-to-mp3", "destination": "/index.html" },
-    { "source": "/tools/video-to-webm", "destination": "/index.html" },
-    { "source": "/tools/video-trimmer", "destination": "/index.html" },
-    { "source": "/tools/video-cutter", "destination": "/index.html" },
-    { "source": "/tools/video-merger", "destination": "/index.html" },
-    { "source": "/tools/video-cropper", "destination": "/index.html" },
-    { "source": "/tools/video-rotator", "destination": "/index.html" },
-    { "source": "/tools/video-speed-changer", "destination": "/index.html" },
-    { "source": "/tools/video-thumbnail-extractor", "destination": "/index.html" },
-    { "source": "/tools/youtube-video-resizer", "destination": "/index.html" },
-    { "source": "/tools/instagram-video-resizer", "destination": "/index.html" },
-    { "source": "/tools/tiktok-video-resizer", "destination": "/index.html" },
-    { "source": "/tools/video-aspect-ratio-calculator", "destination": "/index.html" },
-    { "source": "/tools/video-metadata-viewer", "destination": "/index.html" },
-    { "source": "/tools/video-duration-calculator", "destination": "/index.html" },
-    { "source": "/tools/video-frame-rate-calculator", "destination": "/index.html" },
-    { "source": "/tools/video-resolution-checker", "destination": "/index.html" }
+    {
+      "source": "/all-tools",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/categories",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/countries",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/saved",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/terms-and-conditions",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/disclaimer",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/category/video-editing-tools",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/category/video-compressor-tools",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/category/video-converter-tools",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/category/video-download-utilities",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/category/thumbnail-cover-tools",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/category/subtitle-caption-tools",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/category/audio-and-video-tools",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/category/video-effects-filters",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/category/screen-recording-tools",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/category/video-resize-aspect-ratio",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/category/video-speed-tools",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/category/gif-animation-tools",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/category/video-metadata-information",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/category/ai-video-creator-tools",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/category/social-media-video-tools",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/category/video-compressors",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/category/video-converters",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/category/video-editors",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/category/video-resizers",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/category/video-utilities",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/category/video-information-tools",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/country/india",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/country/usa",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/country/uk",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/country/canada",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/country/australia",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/country/germany",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/country/france",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/country/uae",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/country/singapore",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/country/japan",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/video-compressor",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/mp4-compressor",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/video-size-reducer",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/video-bitrate-calculator",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/video-converter",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/mp4-to-mov",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/mov-to-mp4",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/video-to-gif",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/video-to-mp3",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/video-to-webm",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/video-trimmer",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/video-cutter",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/video-merger",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/video-cropper",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/video-rotator",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/video-speed-changer",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/video-thumbnail-extractor",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/youtube-video-resizer",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/instagram-video-resizer",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/tiktok-video-resizer",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/video-aspect-ratio-calculator",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/video-metadata-viewer",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/video-duration-calculator",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/video-frame-rate-calculator",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/video-resolution-checker",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/video-file-organizer",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/video-compression-estimator",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/video-thumbnail-maker",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/thumbnail-resizer",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/srt-editor",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/subtitle-merger",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/caption-formatter",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/video-muter",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/audio-video-duration-checker",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/video-effects-adjuster",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/screen-recorder",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/webcam-recorder",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/slow-motion-calculator",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/gif-resizer",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/gif-frame-extractor",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/video-script-builder",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/video-title-description-builder",
+      "destination": "/index.html"
+    }
   ],
   "headers": [
     {

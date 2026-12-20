@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronRight } from 'lucide-react';
+import { ChevronDown, ChevronRight, Heart } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
@@ -9,7 +9,7 @@ import {
 import { ToolCard } from '../components/ToolCard';
 import { ToolIcon } from '../components/ToolIcon';
 import { getCategoryBySlug } from '../data/categories';
-import { getToolBySlug, VideoToolMeta } from '../data/tools';
+import { getToolBySlug, TOOLS, VideoToolMeta } from '../data/tools';
 import {
   buildBreadcrumbSchema,
   buildSoftwareAppSchema,
@@ -19,13 +19,16 @@ import { ToolRenderer } from '../tools/ToolRenderer';
 
 interface ToolPageProps {
   onRecordRecent: (slug: string) => void;
+  savedSlugs: string[];
+  onToggleSave: (slug: string) => void;
 }
 
-export function ToolPage({ onRecordRecent }: ToolPageProps) {
+export function ToolPage({ onRecordRecent, savedSlugs, onToggleSave }: ToolPageProps) {
   const { slug = '' } = useParams();
   const tool = getToolBySlug(slug);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const isDesktop = useIsDesktopViewport(1024);
+  const isBookmarked = tool ? savedSlugs.includes(tool.slug) : false;
 
   useEffect(() => {
     if (tool) {
@@ -70,14 +73,14 @@ export function ToolPage({ onRecordRecent }: ToolPageProps) {
           Video tool not found
         </h1>
         <p className="text-[#77738A] dark:text-[#A7A2BD]">
-          The requested tool link does not match any of the 25 tools on RajVideoBox.
+          The requested tool link does not match any of the {TOOLS.length} tools on RajVideoBox.
         </p>
         <div className="pt-2">
           <Link
             to="/all-tools"
-            className="inline-flex items-center justify-center rounded-xl bg-[#7C3AED] px-5 py-3 text-sm font-semibold text-white hover:bg-[#6D28D9]"
+            className="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#0EA5E9] px-5 py-3 text-sm font-semibold text-white hover:opacity-95"
           >
-            Browse All 25 Video Tools
+            Browse All {TOOLS.length} Video Tools
           </Link>
         </div>
       </div>
@@ -118,35 +121,51 @@ export function ToolPage({ onRecordRecent }: ToolPageProps) {
       </nav>
 
       {/* Tool Header */}
-      <header className="flex flex-col sm:flex-row sm:items-start gap-5">
-        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#7C3AED] via-[#A855F7] to-[#F43F5E] text-white shadow-[0_12px_26px_-8px_rgba(124,58,237,0.5)] shrink-0">
-          <ToolIcon name={tool.icon} className="h-7 w-7" />
-        </div>
-        <div className="space-y-2.5">
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#171426] dark:text-[#F4F2FA]">
-            {tool.name}
-          </h1>
-          <p className="text-base leading-relaxed text-[#77738A] dark:text-[#A7A2BD] max-w-3xl">
-            {tool.shortDescription}
-          </p>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#77738A] dark:text-[#A7A2BD]">
-            <span className="font-mono text-[#7C3AED] dark:text-[#C084FC] font-medium">
-              {engineSummary}
-            </span>
-            {tool.supportedFormats && (
-              <>
-                <span aria-hidden="true">·</span>
-                <span className="font-mono">Formats: {tool.supportedFormats.join(', ')}</span>
-              </>
-            )}
-            {tool.maxFileSizeMB && (
-              <>
-                <span aria-hidden="true">·</span>
-                <span className="font-mono">Max size: {tool.maxFileSizeMB} MB</span>
-              </>
-            )}
+      <header className="flex flex-col sm:flex-row sm:items-start justify-between gap-5">
+        <div className="flex flex-col sm:flex-row sm:items-start gap-5">
+          <div className={`rvb-gloss flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${category?.gradientClass || 'from-[#9333EA] to-[#0EA5E9]'} text-white shadow-[0_12px_26px_-8px_rgba(124,58,237,0.5)] shrink-0`}>
+            <ToolIcon name={tool.icon} className="h-7 w-7 relative z-10" />
+          </div>
+          <div className="space-y-2.5">
+            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#101B3D] dark:text-[#F4F2FA]">
+              {tool.name}
+            </h1>
+            <p className="text-base leading-relaxed text-[#5B688A] dark:text-[#A7A2BD] max-w-3xl">
+              {tool.shortDescription}
+            </p>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#5B688A] dark:text-[#A7A2BD]">
+              <span className="font-mono text-[#7C3AED] dark:text-[#22D3EE] font-medium">
+                {engineSummary}
+              </span>
+              {tool.supportedFormats && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span className="font-mono">Formats: {tool.supportedFormats.join(', ')}</span>
+                </>
+              )}
+              {tool.maxFileSizeMB && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span className="font-mono">Max size: {tool.maxFileSizeMB} MB</span>
+                </>
+              )}
+            </div>
           </div>
         </div>
+
+        <button
+          type="button"
+          onClick={() => onToggleSave(tool.slug)}
+          aria-pressed={isBookmarked}
+          className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs sm:text-sm font-bold shrink-0 transition-all cursor-pointer self-start ${
+            isBookmarked
+              ? 'border-[#EC4899]/50 bg-[#EC4899]/10 text-[#EC4899]'
+              : 'border-[#D8E5F5] dark:border-[#1E3456] bg-white dark:bg-[#0B1638] text-[#101B3D] dark:text-white hover:border-[#EC4899]/50'
+          }`}
+        >
+          <Heart className={`h-4 w-4 ${isBookmarked ? 'fill-current' : ''}`} />
+          {isBookmarked ? 'Saved' : 'Save Tool'}
+        </button>
       </header>
 
       {/* Interactive Tool Workbench */}
@@ -268,14 +287,19 @@ export function ToolPage({ onRecordRecent }: ToolPageProps) {
             </h2>
             <Link
               to="/all-tools"
-              className="text-sm font-semibold text-[#7C3AED] dark:text-[#C084FC] hover:underline whitespace-nowrap"
+              className="text-sm font-semibold text-[#7C3AED] dark:text-[#22D3EE] hover:underline whitespace-nowrap"
             >
-              View all 25 tools →
+              View all {TOOLS.length} tools →
             </Link>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {relatedTools.map((rel) => (
-              <ToolCard key={rel.slug} tool={rel} />
+              <ToolCard
+                key={rel.slug}
+                tool={rel}
+                saved={savedSlugs.includes(rel.slug)}
+                onToggleSave={onToggleSave}
+              />
             ))}
           </div>
         </section>

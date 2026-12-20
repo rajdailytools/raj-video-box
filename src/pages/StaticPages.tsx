@@ -7,9 +7,9 @@ import { buildBreadcrumbSchema, useSeo } from '../hooks/useSeo';
 // /about
 export function AboutPage() {
   useSeo({
-    title: 'About RajVideoBox & Raj Singh | RajToolBox Network',
+    title: 'About RajVideoBox & Raj Singh Sengar | RajToolBox Network',
     description:
-      'Learn about RajVideoBox, a browser-based online video tools platform created by Raj Singh as part of the RajToolBox Network.',
+      'Learn about RajVideoBox, a browser-based online video tools platform created by Raj Singh Sengar as part of the RajToolBox Network.',
     canonicalPath: '/about',
     jsonLd: [
       buildBreadcrumbSchema([
@@ -41,7 +41,7 @@ export function AboutPage() {
             an online video utilities platform built to make everyday video preparation fast,
             straightforward, and private. Instead of forcing creators, students, developers, and
             everyday users to install heavy desktop software or wait in server upload queues,
-            RajVideoBox brings 25 practical tools directly to the web browser.
+            RajVideoBox brings 42 practical tools across 15 categories directly to the web browser.
           </p>
           <p>
             From shrinking oversized MP4 files and converting QuickTime MOV clips to trimming
@@ -56,7 +56,7 @@ export function AboutPage() {
             Founder &amp; Network
           </h2>
           <p>
-            RajVideoBox was founded by <strong className="text-[#171426] dark:text-[#F4F2FA]">Raj Singh</strong> in
+            RajVideoBox was founded by <strong className="text-[#171426] dark:text-[#F4F2FA]">Raj Singh Sengar</strong> in
             India as part of the <strong className="text-[#171426] dark:text-[#F4F2FA]">RajToolBox Network</strong>.
             The goal behind the network is simple: create clean, dependable, single-purpose online
             tools that respect users’ time, devices, and privacy.
@@ -85,7 +85,7 @@ export function AboutPage() {
             to="/all-tools"
             className="inline-flex items-center justify-center rounded-xl bg-[#7C3AED] px-5 py-3 text-sm font-semibold text-white hover:bg-[#6D28D9]"
           >
-            Explore All 25 Video Tools
+            Explore All 42 Video Tools
           </Link>
           <Link
             to="/contact"
@@ -431,7 +431,7 @@ export function DisclaimerPage() {
           1. Tools Provided “As Is”
         </h2>
         <p>
-          All 25 tools, calculators, and technical specifications on RajVideoBox are provided on an
+          All 42 tools, calculators, and technical specifications on RajVideoBox are provided on an
           “as is” basis without warranties of any kind. While we verify calculations and FFmpeg
           commands carefully, output file sizes and codec compatibility can vary across source
           footage and playback devices.

@@ -1,6 +1,7 @@
-import { Menu, Moon, Search, Sun, X } from 'lucide-react';
-import { useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Bookmark, Globe, Grid2X2, Heart, Home, Menu, Moon, Search, Sun, Wrench, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { CATEGORIES } from '../data/categories';
 import { ThemeMode } from '../hooks/useTheme';
 import { Logo } from './Logo';
 
@@ -8,121 +9,198 @@ interface HeaderProps {
   theme: ThemeMode;
   onToggleTheme: () => void;
   onOpenSearch: () => void;
+  savedCount: number;
 }
 
-const NAV_LINKS = [
-  { to: '/', label: 'Home', end: true },
-  { to: '/all-tools', label: 'All Tools', end: false },
-  { to: '/categories', label: 'Categories', end: false },
-  { to: '/about', label: 'About', end: false },
-  { to: '/contact', label: 'Contact', end: false },
-];
+export function Header({ theme, onToggleTheme, onOpenSearch, savedCount }: HeaderProps) {
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const { pathname } = useLocation();
 
-export function Header({ theme, onToggleTheme, onOpenSearch }: HeaderProps) {
-  const [mobileOpen, setMobileOpen] = useState(false);
+  useEffect(() => {
+    setDrawerOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!drawerOpen) return;
+    const onEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setDrawerOpen(false);
+    };
+    window.addEventListener('keydown', onEsc);
+    return () => window.removeEventListener('keydown', onEsc);
+  }, [drawerOpen]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#EAE7F2] dark:border-[#2B2542] bg-[#FAF9FF]/92 dark:bg-[#100D1B]/92 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
-        {/* Zone 1: Brand Wordmark */}
-        <Link
-          to="/"
-          className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] rounded-lg"
-          aria-label="RajVideoBox Home"
-        >
-          <span className="hidden sm:inline-flex">
-            <Logo variant="main" />
-          </span>
-          <span className="inline-flex sm:hidden">
-            <Logo variant="compact" />
-          </span>
-        </Link>
-
-        {/* Zone 2: Primary Text Navigation */}
-        <nav aria-label="Main navigation" className="hidden md:flex items-center gap-7">
-          {NAV_LINKS.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.end}
-              className={({ isActive }) =>
-                `relative py-1 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 ${
-                  isActive
-                    ? 'text-[#7C3AED] dark:text-[#A855F7] after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-[#7C3AED] dark:after:bg-[#A855F7]'
-                    : 'text-[#524E66] dark:text-[#BDB8D1] hover:text-[#171426] dark:hover:text-white'
-                }`
-              }
+    <>
+      <header className="sticky top-0 z-40 h-16 bg-gradient-to-r from-[#071A2D] via-[#0B1638] to-[#121042] border-b border-[#9333EA]/35 shadow-[0_6px_28px_-10px_rgba(147,51,234,0.45)]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#06B6D4]/70 to-[#9333EA]/80"
+        />
+        <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+          {/* Left: Hamburger Menu */}
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setDrawerOpen(true)}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-white/95 hover:bg-white/10 transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06B6D4]"
+              aria-label="Open navigation menu"
             >
-              {item.label}
-            </NavLink>
-          ))}
-        </nav>
+              <Menu className="h-6 w-6" />
+            </button>
 
-        {/* Zone 3: Search & Theme Toggle Controls */}
-        <div className="flex items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={onOpenSearch}
-            className="inline-flex h-10 items-center gap-2 rounded-xl border border-[#EAE7F2] dark:border-[#2B2542] bg-white dark:bg-[#181428] px-3 text-sm text-[#77738A] dark:text-[#A7A2BD] hover:border-[#7C3AED]/50 hover:text-[#171426] dark:hover:text-white transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
-            aria-label="Search video tools"
-            title="Search tools (/)"
-          >
-            <Search className="h-4 w-4 text-[#7C3AED] dark:text-[#A855F7]" />
-            <span className="hidden lg:inline">Search tools…</span>
-            <kbd className="hidden lg:inline-block font-mono text-[11px] text-[#77738A] dark:text-[#A7A2BD] pl-1">
-              /
-            </kbd>
-          </button>
-
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#EAE7F2] dark:border-[#2B2542] bg-white dark:bg-[#181428] text-[#171426] dark:text-[#F4F2FA] hover:border-[#7C3AED]/50 hover:text-[#7C3AED] dark:hover:text-[#FACC15] transition-colors duration-150 cursor-pointer shrink-0"
-            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-          >
-            {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex md:hidden h-10 w-10 items-center justify-center rounded-xl border border-[#EAE7F2] dark:border-[#2B2542] bg-white dark:bg-[#181428] text-[#171426] dark:text-[#F4F2FA] cursor-pointer shrink-0"
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={mobileOpen}
-          >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Navigation Panel */}
-      {mobileOpen && (
-        <nav
-          aria-label="Mobile navigation"
-          className="md:hidden border-t border-[#EAE7F2] dark:border-[#2B2542] bg-white dark:bg-[#181428] px-4 py-3"
-        >
-          <div className="flex flex-col gap-1">
-            {NAV_LINKS.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.end}
-                onClick={() => setMobileOpen(false)}
-                className={({ isActive }) =>
-                  `rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
-                    isActive
-                      ? 'bg-[#7C3AED]/10 text-[#7C3AED] dark:bg-[#7C3AED]/20 dark:text-[#C084FC]'
-                      : 'text-[#171426] dark:text-[#F4F2FA] hover:bg-[#FAF9FF] dark:hover:bg-[#201B34]'
-                  }`
-                }
-              >
-                {item.label}
-              </NavLink>
-            ))}
+            <nav aria-label="Desktop navigation" className="hidden lg:flex items-center gap-5 ml-2">
+              {[
+                { to: '/all-tools', label: 'Tools' },
+                { to: '/categories', label: 'Categories' },
+                { to: '/countries', label: 'Countries' },
+              ].map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  className={({ isActive }) =>
+                    `text-sm font-medium whitespace-nowrap shrink-0 transition-colors ${
+                      isActive ? 'text-[#22D3EE]' : 'text-white/80 hover:text-white'
+                    }`
+                  }
+                >
+                  {item.label}
+                </NavLink>
+              ))}
+            </nav>
           </div>
-        </nav>
+
+          {/* Center: RajVideoBox 3D Logo */}
+          <Link
+            to="/"
+            className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06B6D4] rounded-xl"
+            aria-label="RajVideoBox Home"
+          >
+            <span className="hidden sm:inline-flex">
+              <Logo variant="main" onDarkHeader />
+            </span>
+            <span className="inline-flex sm:hidden">
+              <Logo variant="compact" onDarkHeader />
+            </span>
+          </Link>
+
+          {/* Right: Search, Favourite, Theme Toggle */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={onOpenSearch}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-white/95 hover:bg-white/10 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06B6D4]"
+              aria-label="Search video tools"
+              title="Search tools (/)"
+            >
+              <Search className="h-5 w-5" />
+            </button>
+
+            <Link
+              to="/saved"
+              className="relative inline-flex h-10 w-10 items-center justify-center rounded-xl text-white/95 hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06B6D4]"
+              aria-label={`Saved tools (${savedCount})`}
+              title="Saved tools"
+            >
+              <Heart className="h-5 w-5" />
+              {savedCount > 0 && (
+                <span className="absolute top-1.5 right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#EC4899] px-1 text-[10px] font-bold text-white leading-none">
+                  {savedCount > 9 ? '9+' : savedCount}
+                </span>
+              )}
+            </Link>
+
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#FACC15]/55 bg-[#071A2D]/80 text-[#FACC15] hover:bg-white/10 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FACC15]"
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            >
+              {theme === 'dark' ? <Sun className="h-4.5 w-4.5" /> : <Moon className="h-4.5 w-4.5" />}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Slide-out Navigation Drawer */}
+      {drawerOpen && (
+        <div
+          className="fixed inset-0 z-50 flex bg-[#071A2D]/70 backdrop-blur-sm"
+          onClick={() => setDrawerOpen(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Site navigation menu"
+        >
+          <aside
+            className="relative flex h-full w-[86vw] max-w-sm flex-col bg-[#071A2D] text-white border-r border-[#9333EA]/35 shadow-2xl overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between px-5 py-4 border-b border-white/10">
+              <Logo variant="compact" onDarkHeader />
+              <button
+                type="button"
+                onClick={() => setDrawerOpen(false)}
+                className="inline-flex h-9 w-9 items-center justify-center rounded-xl text-white/80 hover:bg-white/10 cursor-pointer"
+                aria-label="Close menu"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="p-4 space-y-6 flex-1">
+              <div className="space-y-1">
+                <p className="px-3 text-xs font-semibold text-[#9AB0D1] mb-2">Main Navigation</p>
+                {[
+                  { to: '/', label: 'Home', icon: Home },
+                  { to: '/all-tools', label: 'All Video Tools', icon: Wrench },
+                  { to: '/categories', label: 'Explore 15 Categories', icon: Grid2X2 },
+                  { to: '/countries', label: 'Tools by Country', icon: Globe },
+                  { to: '/saved', label: `Saved Tools (${savedCount})`, icon: Bookmark },
+                ].map((link) => (
+                  <NavLink
+                    key={link.to}
+                    to={link.to}
+                    end={link.to === '/'}
+                    className={({ isActive }) =>
+                      `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
+                        isActive
+                          ? 'bg-gradient-to-r from-[#9333EA] to-[#0EA5E9] text-white'
+                          : 'text-white/85 hover:bg-white/10'
+                      }`
+                    }
+                  >
+                    <link.icon className="h-4.5 w-4.5 shrink-0" />
+                    <span>{link.label}</span>
+                  </NavLink>
+                ))}
+              </div>
+
+              <div className="space-y-1 pt-4 border-t border-white/10">
+                <p className="px-3 text-xs font-semibold text-[#9AB0D1] mb-2">15 Categories</p>
+                <div className="space-y-0.5">
+                  {CATEGORIES.map((cat) => (
+                    <Link
+                      key={cat.slug}
+                      to={`/category/${cat.slug}`}
+                      className="block rounded-lg px-3 py-2 text-xs text-white/80 hover:bg-white/10 hover:text-white transition-colors"
+                    >
+                      {cat.name}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              <div className="space-y-1 pt-4 border-t border-white/10 text-xs text-white/75">
+                <Link to="/about" className="block rounded-lg px-3 py-2 hover:bg-white/10">About RajVideoBox</Link>
+                <Link to="/contact" className="block rounded-lg px-3 py-2 hover:bg-white/10">Contact</Link>
+                <Link to="/privacy-policy" className="block rounded-lg px-3 py-2 hover:bg-white/10">Privacy Policy</Link>
+                <Link to="/terms-and-conditions" className="block rounded-lg px-3 py-2 hover:bg-white/10">Terms &amp; Conditions</Link>
+                <Link to="/disclaimer" className="block rounded-lg px-3 py-2 hover:bg-white/10">Disclaimer</Link>
+              </div>
+            </div>
+          </aside>
+        </div>
       )}
-    </header>
+    </>
   );
 }

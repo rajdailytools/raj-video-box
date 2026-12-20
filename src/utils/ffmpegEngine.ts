@@ -221,3 +221,65 @@ export function triggerDownload(url: string, filename: string) {
   link.click();
   document.body.removeChild(link);
 }
+
+export async function extractGifFramesWithFfmpeg(params: {
+  file: File;
+  maxFrames?: number;
+  onProgress?: (info: FfmpegProgressInfo) => void;
+}): Promise<{ index: number; url: string; size: number; fileName: string }[]> {
+  const { file, maxFrames = 16, onProgress } = params;
+  const ffmpeg = await ensureFfmpegLoaded(onProgress);
+  const inputName = 'input_gif.gif';
+  const written: string[] = [inputName];
+
+  try {
+    onProgress?.({ phase: 'processing', percent: 15, message: 'Reading animated GIF into browser memory…' });
+    await ffmpeg.writeFile(inputName, await fetchFile(file));
+
+    onProgress?.({ phase: 'processing', percent: 40, message: 'Extracting PNG frames locally…' });
+    const exitCode = await ffmpeg.exec([
+      '-i', inputName,
+      '-vsync', '0',
+      '-frames:v', String(maxFrames),
+      'frame_%03d.png',
+    ]);
+
+    if (exitCode !== 0) {
+      throw new Error(`Could not extract GIF frames (exit code ${exitCode}). Ensure the file is a valid animated GIF.`);
+    }
+
+    const results: { index: number; url: string; size: number; fileName: string }[] = [];
+    for (let i = 1; i <= maxFrames; i++) {
+      const name = `frame_${String(i).padStart(3, '0')}.png`;
+      try {
+        const data = await ffmpeg.readFile(name);
+        if (data instanceof Uint8Array && data.byteLength > 0) {
+          written.push(name);
+          const copy = new Uint8Array(data.byteLength);
+          copy.set(data);
+          const blob = new Blob([copy.buffer], { type: 'image/png' });
+          results.push({
+            index: i,
+            url: URL.createObjectURL(blob),
+            size: blob.size,
+            fileName: `${file.name.replace(/\.gif$/i, '') || 'gif'}_frame_${String(i).padStart(3, '0')}.png`,
+          });
+        }
+      } catch {
+        break;
+      }
+    }
+
+    onProgress?.({ phase: 'finalizing', percent: 100, message: `Extracted ${results.length} frame(s).` });
+    return results;
+  } finally {
+    for (const f of written) {
+      try {
+        await ffmpeg.deleteFile(f);
+      } catch {
+        // ignore cleanup
+      }
+    }
+  }
+}
+

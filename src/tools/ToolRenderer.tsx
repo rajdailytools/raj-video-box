@@ -34,10 +34,31 @@ import {
   TiktokVideoResizerTool,
   YoutubeVideoResizerTool,
 } from './SocialResizerTools';
+import {
+  AudioVideoDurationCheckerTool,
+  GifFrameExtractorTool,
+  GifResizerTool,
+  ScreenRecorderTool,
+  VideoEffectsAdjusterTool,
+  VideoMuterTool,
+  WebcamRecorderTool,
+} from './AdvancedVideoTools';
+import {
+  CaptionFormatterTool,
+  SlowMotionCalculatorTool,
+  SrtEditorTool,
+  SubtitleMergerTool,
+  ThumbnailResizerTool,
+  VideoCompressionEstimatorTool,
+  VideoFileOrganizerTool,
+  VideoScriptBuilderTool,
+  VideoThumbnailMakerTool,
+  VideoTitleDescriptionBuilderTool,
+} from './CreatorMediaTools';
 
 export function ToolRenderer({ slug }: { slug: string }) {
   switch (slug) {
-    // Video Compression Tools (1–4)
+    // Video Compression Tools
     case 'video-compressor':
       return <VideoCompressorTool />;
     case 'mp4-compressor':
@@ -46,8 +67,10 @@ export function ToolRenderer({ slug }: { slug: string }) {
       return <VideoSizeReducerTool />;
     case 'video-bitrate-calculator':
       return <VideoBitrateCalculatorTool />;
+    case 'video-compression-estimator':
+      return <VideoCompressionEstimatorTool />;
 
-    // Video Converter Tools (5–10)
+    // Video Converter Tools
     case 'video-converter':
       return <VideoConverterTool />;
     case 'mp4-to-mov':
@@ -61,7 +84,7 @@ export function ToolRenderer({ slug }: { slug: string }) {
     case 'video-to-webm':
       return <VideoToWebmTool />;
 
-    // Video Editing Tools (11–17)
+    // Video Editing Tools
     case 'video-trimmer':
       return <VideoTrimmerTool />;
     case 'video-cutter':
@@ -77,7 +100,57 @@ export function ToolRenderer({ slug }: { slug: string }) {
     case 'video-thumbnail-extractor':
       return <VideoThumbnailExtractorTool />;
 
-    // Social Media Video Tools (18–21)
+    // Download & Utilities
+    case 'video-file-organizer':
+      return <VideoFileOrganizerTool />;
+
+    // Thumbnail & Cover
+    case 'video-thumbnail-maker':
+      return <VideoThumbnailMakerTool />;
+    case 'thumbnail-resizer':
+      return <ThumbnailResizerTool />;
+
+    // Subtitle & Caption
+    case 'srt-editor':
+      return <SrtEditorTool />;
+    case 'subtitle-merger':
+      return <SubtitleMergerTool />;
+    case 'caption-formatter':
+      return <CaptionFormatterTool />;
+
+    // Audio & Video
+    case 'video-muter':
+      return <VideoMuterTool />;
+    case 'audio-video-duration-checker':
+      return <AudioVideoDurationCheckerTool />;
+
+    // Effects & Filters
+    case 'video-effects-adjuster':
+      return <VideoEffectsAdjusterTool />;
+
+    // Screen Recording
+    case 'screen-recorder':
+      return <ScreenRecorderTool />;
+    case 'webcam-recorder':
+      return <WebcamRecorderTool />;
+
+    // Video Speed
+    case 'slow-motion-calculator':
+      return <SlowMotionCalculatorTool />;
+
+    // GIF & Animation
+    case 'gif-resizer':
+      return <GifResizerTool />;
+    case 'gif-frame-extractor':
+      return <GifFrameExtractorTool />;
+
+    // AI & Creator Templates
+    case 'video-script-builder':
+      return <VideoScriptBuilderTool />;
+    case 'video-title-description-builder':
+      return <VideoTitleDescriptionBuilderTool />;
+
+    // Social Media Video Tools
     case 'youtube-video-resizer':
       return <YoutubeVideoResizerTool />;
     case 'instagram-video-resizer':
@@ -87,7 +160,7 @@ export function ToolRenderer({ slug }: { slug: string }) {
     case 'video-aspect-ratio-calculator':
       return <VideoAspectRatioCalculatorTool />;
 
-    // Video Utility & Information Tools (22–25)
+    // Video Utility & Information Tools
     case 'video-metadata-viewer':
       return <VideoMetadataViewerTool />;
     case 'video-duration-calculator':

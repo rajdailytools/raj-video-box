@@ -30,6 +30,7 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Custom Range Slider */
 input[type="range"].rvb-slider {
   -webkit-appearance: none;
   appearance: none;
@@ -40,11 +41,11 @@ input[type="range"].rvb-slider {
 input[type="range"].rvb-slider::-webkit-slider-runnable-track {
   height: 6px;
   border-radius: 9999px;
-  background: #EAE7F2;
+  background: #DCE7F5;
 }
 
 .dark input[type="range"].rvb-slider::-webkit-slider-runnable-track {
-  background: #2B2542;
+  background: #1C2E4A;
 }
 
 input[type="range"].rvb-slider::-webkit-slider-thumb {
@@ -53,20 +54,91 @@ input[type="range"].rvb-slider::-webkit-slider-thumb {
   width: 18px;
   height: 18px;
   border-radius: 9999px;
-  background: #7C3AED;
+  background: linear-gradient(135deg, #9333EA, #06B6D4);
   border: 2px solid #FFFFFF;
   margin-top: -6px;
-  box-shadow: 0 2px 6px rgba(124, 58, 237, 0.35);
+  box-shadow: 0 2px 10px rgba(147, 51, 234, 0.45);
   transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .dark input[type="range"].rvb-slider::-webkit-slider-thumb {
-  border-color: #181428;
-  background: #A855F7;
+  border-color: #0B1638;
 }
 
 input[type="range"].rvb-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.12);
+  transform: scale(1.14);
+}
+
+/* Premium RajVideoBox Keyframe Animations (compositor-only) */
+@keyframes rvb-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes rvb-float-slow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(1.5deg); }
+}
+
+@keyframes rvb-glow-pulse {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.04); }
+}
+
+@keyframes rvb-gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.rvb-float {
+  animation: rvb-float 4.6s ease-in-out infinite;
+}
+
+.rvb-float-slow {
+  animation: rvb-float-slow 6.4s ease-in-out infinite;
+}
+
+.rvb-glow-pulse {
+  animation: rvb-glow-pulse 5.5s ease-in-out infinite;
+}
+
+.rvb-gradient-animate {
+  background-size: 200% 200%;
+  animation: rvb-gradient-shift 10s ease infinite;
+}
+
+/* Subtle glossy glass reflection overlay */
+.rvb-gloss {
+  position: relative;
+  overflow: hidden;
+}
+
+.rvb-gloss::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 55% 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.04) 65%, transparent 100%);
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* Hide scrollbars cleanly for horizontal carousels */
+.rvb-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.rvb-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Smooth hero midnight mesh */
+.rvb-hero-bg {
+  background:
+    radial-gradient(600px circle at 18% 22%, rgba(14, 165, 233, 0.28), transparent 60%),
+    radial-gradient(680px circle at 82% 28%, rgba(147, 51, 234, 0.42), transparent 62%),
+    radial-gradient(500px circle at 55% 88%, rgba(6, 182, 212, 0.24), transparent 65%),
+    linear-gradient(135deg, #071A2D 0%, #0B1638 48%, #18114A 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {

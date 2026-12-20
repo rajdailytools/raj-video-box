@@ -99,7 +99,7 @@ export function buildWebsiteSchema() {
       name: 'RajToolBox Network',
       founder: {
         '@type': 'Person',
-        name: 'Raj Singh',
+        name: 'Raj Singh Sengar',
       },
     },
     potentialAction: {
@@ -140,7 +140,24 @@ export function buildSoftwareAppSchema(name: string, description: string, path: 
     },
     creator: {
       '@type': 'Person',
-      name: 'Raj Singh',
+      name: 'Raj Singh Sengar',
+    },
+  };
+}
+
+export function buildOrganizationSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'RajVideoBox',
+    url: SITE_ORIGIN,
+    parentOrganization: {
+      '@type': 'Organization',
+      name: 'RajToolBox Network',
+    },
+    founder: {
+      '@type': 'Person',
+      name: 'Raj Singh Sengar',
     },
   };
 }
