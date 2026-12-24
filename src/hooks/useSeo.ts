@@ -5,11 +5,12 @@ export interface SeoConfig {
   description: string;
   canonicalPath: string;
   ogType?: 'website' | 'article';
+  ogImage?: string;
   robots?: string;
   jsonLd?: Record<string, unknown>[];
 }
 
-const SITE_ORIGIN = 'https://rajvideobox.online';
+export const SITE_ORIGIN = 'https://www.rajvideobox.online';
 
 function upsertMeta(selector: string, attrName: string, attrValue: string, content: string) {
   let el = document.head.querySelector<HTMLMetaElement>(selector);
@@ -26,6 +27,7 @@ export function useSeo({
   description,
   canonicalPath,
   ogType = 'website',
+  ogImage,
   robots = 'index, follow',
   jsonLd = [],
 }: SeoConfig) {
@@ -49,6 +51,14 @@ export function useSeo({
     upsertMeta('meta[property="og:type"]', 'property', 'og:type', ogType);
     upsertMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
     upsertMeta('meta[property="og:site_name"]', 'property', 'og:site_name', 'RajVideoBox');
+
+    if (ogImage) {
+      upsertMeta('meta[property="og:image"]', 'property', 'og:image', ogImage);
+      upsertMeta('meta[name="twitter:image"]', 'name', 'twitter:image', ogImage);
+    } else {
+      document.head.querySelector('meta[property="og:image"]')?.remove();
+      document.head.querySelector('meta[name="twitter:image"]')?.remove();
+    }
 
     upsertMeta('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary_large_image');
     upsertMeta('meta[name="twitter:title"]', 'name', 'twitter:title', title);
@@ -83,7 +93,7 @@ export function useSeo({
         .querySelectorAll('script[data-rvb-seo="true"]')
         .forEach((node) => node.remove());
     };
-  }, [title, description, canonicalPath, ogType, robots, JSON.stringify(jsonLd)]);
+  }, [title, description, canonicalPath, ogType, ogImage, robots, JSON.stringify(jsonLd)]);
 }
 
 export function buildWebsiteSchema() {
@@ -91,12 +101,13 @@ export function buildWebsiteSchema() {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: 'RajVideoBox',
-    url: SITE_ORIGIN,
+    url: `${SITE_ORIGIN}/`,
     description:
       'Powerful Video Tools. Made Simple. Compress, convert, edit, resize, and inspect videos online in your browser.',
     publisher: {
       '@type': 'Organization',
       name: 'RajToolBox Network',
+      url: 'https://www.rajtoolbox.com/',
       founder: {
         '@type': 'Person',
         name: 'Raj Singh Sengar',
@@ -123,7 +134,12 @@ export function buildBreadcrumbSchema(items: { name: string; path: string }[]) {
   };
 }
 
-export function buildSoftwareAppSchema(name: string, description: string, path: string, category: string) {
+export function buildSoftwareAppSchema(
+  name: string,
+  description: string,
+  path: string,
+  category: string
+) {
   return {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
@@ -150,14 +166,38 @@ export function buildOrganizationSchema() {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: 'RajVideoBox',
-    url: SITE_ORIGIN,
+    url: `${SITE_ORIGIN}/`,
+    email: 'rajdailytools@gmail.com',
     parentOrganization: {
       '@type': 'Organization',
       name: 'RajToolBox Network',
+      url: 'https://www.rajtoolbox.com/',
     },
     founder: {
       '@type': 'Person',
       name: 'Raj Singh Sengar',
+      url: `${SITE_ORIGIN}/about-founder`,
+    },
+  };
+}
+
+export function buildArticleSchema(headline: string, description: string, path: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline,
+    description,
+    url: `${SITE_ORIGIN}${path}`,
+    mainEntityOfPage: `${SITE_ORIGIN}${path}`,
+    author: {
+      '@type': 'Person',
+      name: 'Raj Singh Sengar',
+      url: `${SITE_ORIGIN}/about-founder`,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'RajVideoBox',
+      url: `${SITE_ORIGIN}/`,
     },
   };
 }

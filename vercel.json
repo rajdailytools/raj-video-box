@@ -13,7 +13,7 @@
       "destination": "/index.html"
     },
     {
-      "source": "/countries",
+      "source": "/guides",
       "destination": "/index.html"
     },
     {
@@ -22,6 +22,10 @@
     },
     {
       "source": "/about",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/about-founder",
       "destination": "/index.html"
     },
     {
@@ -125,43 +129,75 @@
       "destination": "/index.html"
     },
     {
-      "source": "/country/india",
+      "source": "/guides/video-editing-basics",
       "destination": "/index.html"
     },
     {
-      "source": "/country/usa",
+      "source": "/guides/video-formats-explained",
       "destination": "/index.html"
     },
     {
-      "source": "/country/uk",
+      "source": "/guides/video-resolution-guide",
       "destination": "/index.html"
     },
     {
-      "source": "/country/canada",
+      "source": "/guides/frame-rate-explained",
       "destination": "/index.html"
     },
     {
-      "source": "/country/australia",
+      "source": "/guides/video-bitrate-explained",
       "destination": "/index.html"
     },
     {
-      "source": "/country/germany",
+      "source": "/guides/video-compression-guide",
       "destination": "/index.html"
     },
     {
-      "source": "/country/france",
+      "source": "/guides/video-file-size-guide",
       "destination": "/index.html"
     },
     {
-      "source": "/country/uae",
+      "source": "/guides/aspect-ratio-guide",
       "destination": "/index.html"
     },
     {
-      "source": "/country/singapore",
+      "source": "/guides/video-conversion-guide",
       "destination": "/index.html"
     },
     {
-      "source": "/country/japan",
+      "source": "/guides/audio-video-synchronization",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/video-export-settings",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/video-quality-optimization",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/youtube-video-creation-guide",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/short-form-video-creation-guide",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/screen-recording-guide",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/video-upload-optimization",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/video-storage-and-backup-guide",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/guides/copyright-and-video-usage-basics",
       "destination": "/index.html"
     },
     {

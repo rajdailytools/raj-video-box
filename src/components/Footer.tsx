@@ -1,6 +1,5 @@
+import { ExternalLink, Mail } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { CATEGORIES } from '../data/categories';
-import { COUNTRIES } from '../data/countries';
 import { Logo } from './Logo';
 
 export function Footer() {
@@ -17,80 +16,163 @@ export function Footer() {
               All-in-One Video Toolkit for Creators, YouTubers, Businesses and Everyone. Process,
               compress, convert, edit, and inspect videos right in your browser.
             </p>
-            <p className="text-xs font-mono text-[#22D3EE]">https://rajvideobox.online</p>
+            <div className="space-y-1 text-xs">
+              <p className="font-mono text-[#22D3EE]">https://www.rajvideobox.online/</p>
+              <p className="text-[#A7B9D9]">
+                Parent Network:{' '}
+                <a
+                  href="https://www.rajtoolbox.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-semibold text-[#C084FC] hover:text-[#22D3EE] transition-colors"
+                >
+                  rajtoolbox.com <ExternalLink className="h-3 w-3" />
+                </a>
+              </p>
+            </div>
           </div>
 
-          {/* Categories Column */}
-          <div className="lg:col-span-4">
-            <h3 className="text-sm font-bold text-white mb-4">Video Categories (15)</h3>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 text-xs">
-              {CATEGORIES.map((cat) => (
-                <li key={cat.slug}>
-                  <Link
-                    to={`/category/${cat.slug}`}
-                    className="text-[#A7B9D9] hover:text-[#22D3EE] transition-colors"
-                  >
-                    {cat.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Countries & Platform Links */}
+          {/* Platform */}
           <div className="lg:col-span-2">
-            <h3 className="text-sm font-bold text-white mb-4">Countries</h3>
-            <ul className="grid grid-cols-2 lg:grid-cols-1 gap-y-2 gap-x-3 text-xs">
-              {COUNTRIES.slice(0, 8).map((c) => (
-                <li key={c.slug}>
-                  <Link
-                    to={`/country/${c.slug}`}
-                    className="text-[#A7B9D9] hover:text-[#22D3EE] transition-colors"
-                  >
-                    {c.name}
-                  </Link>
-                </li>
-              ))}
+            <h3 className="text-sm font-bold text-white mb-3.5">Platform</h3>
+            <ul className="space-y-2.5 text-xs">
               <li>
-                <Link to="/countries" className="text-[#C084FC] font-semibold hover:underline">
-                  All 10 Countries →
+                <Link to="/" className="text-[#A7B9D9] hover:text-[#22D3EE] transition-colors">
+                  Home
+                </Link>
+              </li>
+              <li>
+                <Link to="/all-tools" className="text-[#A7B9D9] hover:text-[#22D3EE] transition-colors">
+                  Tools
+                </Link>
+              </li>
+              <li>
+                <Link to="/categories" className="text-[#A7B9D9] hover:text-[#22D3EE] transition-colors">
+                  Categories
+                </Link>
+              </li>
+              <li>
+                <Link to="/guides" className="text-[#A7B9D9] hover:text-[#22D3EE] transition-colors">
+                  Guides
+                </Link>
+              </li>
+              <li>
+                <Link to="/saved" className="text-[#A7B9D9] hover:text-[#22D3EE] transition-colors">
+                  Saved Tools
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Platform & Legal Links */}
-          <div className="lg:col-span-2 space-y-5">
+          {/* Founder & Our Network */}
+          <div className="lg:col-span-2 space-y-6">
             <div>
-              <h3 className="text-sm font-bold text-white mb-3">Platform</h3>
-              <ul className="space-y-2 text-xs">
-                <li><Link to="/" className="text-[#A7B9D9] hover:text-[#22D3EE]">Home</Link></li>
-                <li><Link to="/all-tools" className="text-[#A7B9D9] hover:text-[#22D3EE]">All Video Tools</Link></li>
-                <li><Link to="/categories" className="text-[#A7B9D9] hover:text-[#22D3EE]">Categories</Link></li>
-                <li><Link to="/saved" className="text-[#A7B9D9] hover:text-[#22D3EE]">Saved Tools</Link></li>
-                <li><Link to="/about" className="text-[#A7B9D9] hover:text-[#22D3EE]">About</Link></li>
-                <li><Link to="/contact" className="text-[#A7B9D9] hover:text-[#22D3EE]">Contact</Link></li>
+              <h3 className="text-sm font-bold text-white mb-3.5">Founder</h3>
+              <ul className="space-y-2.5 text-xs">
+                <li>
+                  <Link to="/about" className="text-[#A7B9D9] hover:text-[#22D3EE] transition-colors">
+                    About
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/about-founder" className="text-[#A7B9D9] hover:text-[#22D3EE] transition-colors">
+                    About Founder
+                  </Link>
+                </li>
               </ul>
             </div>
 
             <div>
-              <h3 className="text-sm font-bold text-white mb-2">Legal</h3>
-              <ul className="space-y-1.5 text-xs">
-                <li><Link to="/privacy-policy" className="text-[#A7B9D9] hover:text-[#22D3EE]">Privacy Policy</Link></li>
-                <li><Link to="/terms-and-conditions" className="text-[#A7B9D9] hover:text-[#22D3EE]">Terms &amp; Conditions</Link></li>
-                <li><Link to="/disclaimer" className="text-[#A7B9D9] hover:text-[#22D3EE]">Disclaimer</Link></li>
+              <h3 className="text-sm font-bold text-white mb-3.5">Our Network</h3>
+              <ul className="space-y-2.5 text-xs">
+                <li>
+                  <a
+                    href="https://www.rajtoolbox.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-[#A7B9D9] hover:text-[#22D3EE] transition-colors"
+                  >
+                    RajToolBox Network <ExternalLink className="h-3 w-3" />
+                  </a>
+                </li>
+                <li>
+                  <Link to="/#network" className="text-[#A7B9D9] hover:text-[#22D3EE] transition-colors">
+                    Explore All Websites
+                  </Link>
+                </li>
               </ul>
+            </div>
+          </div>
+
+          {/* Contact */}
+          <div className="lg:col-span-2">
+            <h3 className="text-sm font-bold text-white mb-3.5">Contact</h3>
+            <ul className="space-y-2.5 text-xs">
+              <li>
+                <Link to="/contact" className="text-[#A7B9D9] hover:text-[#22D3EE] transition-colors">
+                  Contact Us
+                </Link>
+              </li>
+              <li>
+                <a
+                  href="mailto:rajdailytools@gmail.com"
+                  className="inline-flex items-center gap-1.5 text-[#A7B9D9] hover:text-[#22D3EE] transition-colors break-all"
+                >
+                  <Mail className="h-3.5 w-3.5 shrink-0 text-[#22D3EE]" />
+                  rajdailytools@gmail.com
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Legal & Parent Network */}
+          <div className="lg:col-span-2 space-y-6">
+            <div>
+              <h3 className="text-sm font-bold text-white mb-3.5">Legal</h3>
+              <ul className="space-y-2.5 text-xs">
+                <li>
+                  <Link to="/privacy-policy" className="text-[#A7B9D9] hover:text-[#22D3EE] transition-colors">
+                    Privacy Policy
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/terms-and-conditions" className="text-[#A7B9D9] hover:text-[#22D3EE] transition-colors">
+                    Terms &amp; Conditions
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/disclaimer" className="text-[#A7B9D9] hover:text-[#22D3EE] transition-colors">
+                    Disclaimer
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-sm font-bold text-white mb-2">Parent Network</h3>
+              <a
+                href="https://www.rajtoolbox.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs font-mono text-[#C084FC] hover:text-[#22D3EE] break-all transition-colors"
+              >
+                https://www.rajtoolbox.com/
+              </a>
             </div>
           </div>
         </div>
 
-        {/* Bottom Copyright & Credit */}
+        {/* Bottom Copyright */}
         <div className="mt-12 pt-6 border-t border-white/10 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between text-xs text-[#A7B9D9]">
-          <div className="space-y-1">
-            <p className="font-semibold text-white">© RajVideoBox. All Rights Reserved.</p>
-            <p>Made with ❤️ in India by Raj Singh Sengar.</p>
-          </div>
-          <p className="font-medium text-[#C084FC]">Part of RajToolBox Network.</p>
+          <p className="font-semibold text-white">
+            © 2026 RajVideoBox. Part of RajToolBox Network. All Rights Reserved.
+          </p>
+          <p className="text-[#A7B9D9]">
+            Founder:{' '}
+            <Link to="/about-founder" className="font-semibold text-[#C084FC] hover:text-[#22D3EE]">
+              Raj Singh Sengar
+            </Link>
+          </p>
         </div>
       </div>
     </footer>

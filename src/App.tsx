@@ -8,9 +8,10 @@ import { useRecentTools } from './hooks/useRecentTools';
 import { useSavedTools } from './hooks/useSavedTools';
 import { useSeo } from './hooks/useSeo';
 import { useTheme } from './hooks/useTheme';
+import { AboutFounderPage } from './pages/AboutFounderPage';
 import { AllToolsPage } from './pages/AllToolsPage';
 import { CategoriesIndexPage, CategoryDetailPage } from './pages/CategoriesPage';
-import { CountriesIndexPage, CountryDetailPage } from './pages/CountriesPage';
+import { GuideDetailPage, GuidesIndexPage } from './pages/GuidesPage';
 import { HomePage } from './pages/HomePage';
 import { SavedToolsPage } from './pages/SavedToolsPage';
 import {
@@ -23,10 +24,17 @@ import {
 import { ToolPage } from './pages/ToolPage';
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
+    if (hash) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+    }
     window.scrollTo({ top: 0, behavior: 'auto' });
-  }, [pathname]);
+  }, [pathname, hash]);
   return null;
 }
 
@@ -140,11 +148,11 @@ function AppShell() {
               />
             }
           />
-          <Route path="/countries" element={<CountriesIndexPage />} />
+          <Route path="/guides" element={<GuidesIndexPage />} />
           <Route
-            path="/country/:slug"
+            path="/guides/:slug"
             element={
-              <CountryDetailPage
+              <GuideDetailPage
                 savedSlugs={savedSlugs}
                 onToggleSave={toggleSaved}
               />
@@ -173,6 +181,7 @@ function AppShell() {
             }
           />
           <Route path="/about" element={<AboutPage />} />
+          <Route path="/about-founder" element={<AboutFounderPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
           <Route path="/terms-and-conditions" element={<TermsPage />} />

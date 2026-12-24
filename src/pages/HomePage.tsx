@@ -4,7 +4,6 @@ import {
   ChevronDown,
   Clock,
   Film,
-  Globe2,
   Image as ImageIcon,
   Layers,
   Play,
@@ -19,12 +18,12 @@ import {
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ResponsiveContentAd } from '../components/AdsterraAds';
-import { Category3DIcon, CountryFlagIcon } from '../components/Category3DIcons';
+import { Category3DIcon } from '../components/Category3DIcons';
 import { CategoryCarousel } from '../components/CategoryCarousel';
+import { NetworkSection } from '../components/NetworkSection';
 import { ToolCard } from '../components/ToolCard';
 import { ToolIcon } from '../components/ToolIcon';
 import { CATEGORIES, CategorySlug, getCategoryBySlug } from '../data/categories';
-import { COUNTRIES } from '../data/countries';
 import {
   getFeaturedTools,
   getNewTools,
@@ -163,7 +162,6 @@ export function HomePage({ recentSlugs, savedSlugs, onToggleSave }: HomePageProp
   const [query, setQuery] = useState('');
   const [showFilters, setShowFilters] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<'all' | CategorySlug>('all');
-  const [selectedCountry, setSelectedCountry] = useState<string>('all');
   const [heroImgFailed, setHeroImgFailed] = useState(false);
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const searchWrapRef = useRef<HTMLDivElement | null>(null);
@@ -228,7 +226,6 @@ export function HomePage({ recentSlugs, savedSlugs, onToggleSave }: HomePageProp
     const params = new URLSearchParams();
     if (query.trim()) params.set('q', query.trim());
     if (selectedCategory !== 'all') params.set('cat', selectedCategory);
-    if (selectedCountry !== 'all') params.set('country', selectedCountry);
     const qs = params.toString();
     setIsSearchFocused(false);
     navigate(qs ? `/all-tools?${qs}` : '/all-tools');
@@ -237,7 +234,6 @@ export function HomePage({ recentSlugs, savedSlugs, onToggleSave }: HomePageProp
   const resetSearch = () => {
     setQuery('');
     setSelectedCategory('all');
-    setSelectedCountry('all');
   };
 
   const hasDropdown =
@@ -436,7 +432,7 @@ export function HomePage({ recentSlugs, savedSlugs, onToggleSave }: HomePageProp
               aria-expanded={showFilters}
               aria-label="Toggle search filters"
               className={`rvb-gloss flex h-12 w-12 sm:h-[54px] sm:w-[64px] shrink-0 items-center justify-center rounded-full border-2 transition-all cursor-pointer ${
-                showFilters || selectedCategory !== 'all' || selectedCountry !== 'all'
+                showFilters || selectedCategory !== 'all'
                   ? 'border-[#FDE047] bg-gradient-to-br from-[#7C3AED] to-[#EC4899] text-white shadow-[0_10px_24px_-6px_rgba(147,51,234,0.65)]'
                   : 'border-[#C084FC]/70 bg-gradient-to-br from-[#7C3AED] via-[#9333EA] to-[#A855F7] text-white shadow-[0_10px_24px_-6px_rgba(147,51,234,0.55)] hover:brightness-110'
               }`}
@@ -447,7 +443,7 @@ export function HomePage({ recentSlugs, savedSlugs, onToggleSave }: HomePageProp
 
           {/* Expandable Advanced Filter Panel */}
           {showFilters && (
-            <div className="mt-3 rounded-2xl border border-[#D4E2F4] dark:border-[#243B63] bg-white dark:bg-[#0B1638] p-4 shadow-lg grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="mt-3 rounded-2xl border border-[#D4E2F4] dark:border-[#243B63] bg-white dark:bg-[#0B1638] p-4 shadow-lg grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-[11px] font-bold uppercase tracking-wider text-[#5B688A] dark:text-[#9AB0D1] mb-1.5">
                   Category
@@ -462,27 +458,6 @@ export function HomePage({ recentSlugs, savedSlugs, onToggleSave }: HomePageProp
                     {CATEGORIES.map((c) => (
                       <option key={c.slug} value={c.slug}>
                         {c.name}
-                      </option>
-                    ))}
-                  </select>
-                  <ChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#5B688A]" />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#5B688A] dark:text-[#9AB0D1] mb-1.5">
-                  Country Preset
-                </label>
-                <div className="relative">
-                  <select
-                    value={selectedCountry}
-                    onChange={(e) => setSelectedCountry(e.target.value)}
-                    className="w-full appearance-none rounded-xl border border-[#D4E2F4] dark:border-[#243B63] bg-[#F8FBFF] dark:bg-[#071A2D] px-3.5 py-2.5 pr-9 text-sm font-medium text-[#101B3D] dark:text-white focus:border-[#9333EA] focus:outline-none"
-                  >
-                    <option value="all">Global (All Countries)</option>
-                    {COUNTRIES.map((c) => (
-                      <option key={c.slug} value={c.slug}>
-                        {c.name} ({c.standardBroadcast})
                       </option>
                     ))}
                   </select>
@@ -609,46 +584,7 @@ export function HomePage({ recentSlugs, savedSlugs, onToggleSave }: HomePageProp
         <CategoryCarousel />
       </section>
 
-      {/* 5. EXPLORE VIDEO TOOLS BY COUNTRY */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-5 sm:py-6">
-        <div className="rounded-3xl border border-[#D8E5F5] dark:border-[#1E3456] bg-white dark:bg-[#0B1638] p-4 sm:p-6 shadow-[0_12px_32px_-20px_rgba(16,27,61,0.2)]">
-          <div className="flex items-center justify-between gap-3 mb-4">
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#7C3AED] to-[#0EA5E9] text-white shadow-sm">
-                <Globe2 className="h-4 w-4" />
-              </span>
-              <h2 className="text-lg sm:text-xl font-extrabold tracking-tight text-[#101B3D] dark:text-white">
-                Explore Video Tools by Country
-              </h2>
-            </div>
-            <Link
-              to="/countries"
-              className="inline-flex items-center gap-1 text-sm font-bold text-[#7C3AED] dark:text-[#22D3EE] hover:underline whitespace-nowrap shrink-0"
-            >
-              View All <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-5 lg:grid-cols-10 gap-2.5 sm:gap-3">
-            {COUNTRIES.map((country) => (
-              <Link
-                key={country.slug}
-                to={`/country/${country.slug}`}
-                className="group flex flex-col items-center gap-1.5 rounded-2xl border border-[#E2ECF7] dark:border-[#1E3456] bg-[#F8FBFF] dark:bg-[#071A2D] px-2 py-2.5 sm:py-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#9333EA]/60 hover:shadow-md"
-              >
-                <div className="rounded-full p-0.5 shadow-sm ring-1 ring-black/5 transition-transform duration-200 group-hover:scale-110">
-                  <CountryFlagIcon code={country.code} className="h-8 w-8 sm:h-10 sm:w-10" />
-                </div>
-                <span className="text-[11px] sm:text-xs font-bold text-[#101B3D] dark:text-[#E2E8F0] truncate max-w-full">
-                  {country.name}
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 6. VIDEO EDITING & CREATOR FEATURE CARDS */}
+      {/* 5. VIDEO EDITING & CREATOR FEATURE CARDS */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4 sm:py-5">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
           {FEATURE_CARDS.map((card) => (
@@ -796,6 +732,9 @@ export function HomePage({ recentSlugs, savedSlugs, onToggleSave }: HomePageProp
           ))}
         </div>
       </section>
+
+      {/* 9. EXPLORE THE RAJTOOLBOX NETWORK (26 PLATFORMS) */}
+      <NetworkSection />
 
       {/* 10. ADVERTISEMENT SECTION — Cleanly placed near bottom BEFORE footer */}
       <section

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rajvideobox.online/sitemap.xml
+Sitemap: https://www.rajvideobox.online/sitemap.xml

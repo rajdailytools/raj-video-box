@@ -1,11 +1,11 @@
-import { Bookmark, Globe, Grid2X2, Home, Wrench } from 'lucide-react';
+import { Bookmark, BookOpen, Grid2X2, Home, Wrench } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Home', icon: Home, end: true },
   { to: '/all-tools', label: 'Tools', icon: Wrench, end: false },
   { to: '/categories', label: 'Categories', icon: Grid2X2, end: false },
-  { to: '/countries', label: 'Countries', icon: Globe, end: false },
+  { to: '/guides', label: 'Guides', icon: BookOpen, end: false },
   { to: '/saved', label: 'Saved', icon: Bookmark, end: false },
 ];
 

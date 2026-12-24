@@ -1,4 +1,4 @@
-import { Clock, Globe2, Search, Trash2, X } from 'lucide-react';
+import { Clock, Search, Trash2, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ResponsiveContentAd } from '../components/AdsterraAds';
@@ -10,7 +10,6 @@ import {
   getCategoryBySlug,
   resolveCategorySlug,
 } from '../data/categories';
-import { getCountryBySlug } from '../data/countries';
 import { getToolBySlug, getToolsByCategory, TOOLS } from '../data/tools';
 import { buildBreadcrumbSchema, useSeo } from '../hooks/useSeo';
 
@@ -30,18 +29,12 @@ export function AllToolsPage({
   const [searchParams, setSearchParams] = useSearchParams();
   const urlQuery = searchParams.get('q') || '';
   const urlCat = searchParams.get('cat') || '';
-  const urlCountry = searchParams.get('country') || '';
 
   const [query, setQuery] = useState(urlQuery);
   const [selectedCategory, setSelectedCategory] = useState<'all' | CategorySlug>(() => {
     const resolved = urlCat ? resolveCategorySlug(urlCat) : undefined;
     return resolved ?? 'all';
   });
-
-  const activeCountry = useMemo(
-    () => (urlCountry ? getCountryBySlug(urlCountry) : undefined),
-    [urlCountry]
-  );
 
   useEffect(() => {
     setQuery(urlQuery);
@@ -66,11 +59,10 @@ export function AllToolsPage({
     ],
   });
 
-  const updateParams = (nextQ: string, nextCat: 'all' | CategorySlug, nextCountry = urlCountry) => {
+  const updateParams = (nextQ: string, nextCat: 'all' | CategorySlug) => {
     const next = new URLSearchParams();
     if (nextQ.trim()) next.set('q', nextQ);
     if (nextCat !== 'all') next.set('cat', nextCat);
-    if (nextCountry) next.set('country', nextCountry);
     setSearchParams(next, { replace: true });
   };
 
@@ -152,34 +144,6 @@ export function AllToolsPage({
       </section>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
-        {/* Active country note */}
-        {activeCountry && (
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#D8E5F5] dark:border-[#1E3456] bg-white dark:bg-[#0B1638] px-4 py-3 text-sm">
-            <div className="flex items-center gap-2 text-[#101B3D] dark:text-white">
-              <Globe2 className="h-4 w-4 text-[#7C3AED] dark:text-[#22D3EE]" />
-              <span>
-                Region guide: <strong>{activeCountry.name}</strong> ({activeCountry.standardBroadcast})
-                — all {TOOLS.length} tools work globally.
-              </span>
-            </div>
-            <div className="flex items-center gap-3">
-              <Link
-                to={`/country/${activeCountry.slug}`}
-                className="text-xs font-bold text-[#7C3AED] dark:text-[#22D3EE] hover:underline"
-              >
-                View {activeCountry.name} guide
-              </Link>
-              <button
-                type="button"
-                onClick={() => updateParams(query, selectedCategory, '')}
-                className="text-xs font-semibold text-[#5B688A] hover:text-[#101B3D] dark:hover:text-white cursor-pointer"
-              >
-                Dismiss
-              </button>
-            </div>
-          </div>
-        )}
-
         {/* Category Filter Tabs */}
         <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter by category">
           <button

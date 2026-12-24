@@ -1,4 +1,19 @@
-import { Bookmark, Globe, Grid2X2, Heart, Home, Menu, Moon, Search, Sun, Wrench, X } from 'lucide-react';
+import {
+  Bookmark,
+  BookOpen,
+  Grid2X2,
+  Heart,
+  Home,
+  Info,
+  Mail,
+  Menu,
+  Moon,
+  Search,
+  Sun,
+  UserCheck,
+  Wrench,
+  X,
+} from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { CATEGORIES } from '../data/categories';
@@ -11,6 +26,15 @@ interface HeaderProps {
   onOpenSearch: () => void;
   savedCount: number;
 }
+
+const DESKTOP_NAV_ITEMS = [
+  { to: '/', label: 'Home', end: true },
+  { to: '/all-tools', label: 'Tools', end: false },
+  { to: '/categories', label: 'Categories', end: false },
+  { to: '/guides', label: 'Guides', end: false },
+  { to: '/about', label: 'About', end: false },
+  { to: '/saved', label: 'Saved Tools', end: false },
+];
 
 export function Header({ theme, onToggleTheme, onOpenSearch, savedCount }: HeaderProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -37,8 +61,8 @@ export function Header({ theme, onToggleTheme, onOpenSearch, savedCount }: Heade
           className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#06B6D4]/70 to-[#9333EA]/80"
         />
         <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-          {/* Left: Hamburger Menu */}
-          <div className="flex items-center gap-3">
+          {/* Left: Hamburger Menu (+ Logo on desktop for crisp spacing with 6 nav links) */}
+          <div className="flex items-center gap-2.5 shrink-0">
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
@@ -48,31 +72,19 @@ export function Header({ theme, onToggleTheme, onOpenSearch, savedCount }: Heade
               <Menu className="h-6 w-6" />
             </button>
 
-            <nav aria-label="Desktop navigation" className="hidden lg:flex items-center gap-5 ml-2">
-              {[
-                { to: '/all-tools', label: 'Tools' },
-                { to: '/categories', label: 'Categories' },
-                { to: '/countries', label: 'Countries' },
-              ].map((item) => (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  className={({ isActive }) =>
-                    `text-sm font-medium whitespace-nowrap shrink-0 transition-colors ${
-                      isActive ? 'text-[#22D3EE]' : 'text-white/80 hover:text-white'
-                    }`
-                  }
-                >
-                  {item.label}
-                </NavLink>
-              ))}
-            </nav>
+            <Link
+              to="/"
+              className="hidden lg:inline-flex focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06B6D4] rounded-xl"
+              aria-label="RajVideoBox Home"
+            >
+              <Logo variant="main" onDarkHeader />
+            </Link>
           </div>
 
-          {/* Center: RajVideoBox 3D Logo */}
+          {/* Center: Mobile/Tablet Logo OR Desktop Main Navigation */}
           <Link
             to="/"
-            className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06B6D4] rounded-xl"
+            className="inline-flex lg:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06B6D4] rounded-xl"
             aria-label="RajVideoBox Home"
           >
             <span className="hidden sm:inline-flex">
@@ -82,6 +94,23 @@ export function Header({ theme, onToggleTheme, onOpenSearch, savedCount }: Heade
               <Logo variant="compact" onDarkHeader />
             </span>
           </Link>
+
+          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-4 xl:gap-6">
+            {DESKTOP_NAV_ITEMS.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                className={({ isActive }) =>
+                  `text-sm font-semibold whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#06B6D4] rounded-lg px-1 py-0.5 ${
+                    isActive ? 'text-[#22D3EE]' : 'text-white/85 hover:text-white'
+                  }`
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
 
           {/* Right: Search, Favourite, Theme Toggle */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
@@ -152,9 +181,10 @@ export function Header({ theme, onToggleTheme, onOpenSearch, savedCount }: Heade
                 <p className="px-3 text-xs font-semibold text-[#9AB0D1] mb-2">Main Navigation</p>
                 {[
                   { to: '/', label: 'Home', icon: Home },
-                  { to: '/all-tools', label: 'All Video Tools', icon: Wrench },
-                  { to: '/categories', label: 'Explore 15 Categories', icon: Grid2X2 },
-                  { to: '/countries', label: 'Tools by Country', icon: Globe },
+                  { to: '/all-tools', label: 'Tools', icon: Wrench },
+                  { to: '/categories', label: 'Categories', icon: Grid2X2 },
+                  { to: '/guides', label: 'Guides', icon: BookOpen },
+                  { to: '/about', label: 'About', icon: Info },
                   { to: '/saved', label: `Saved Tools (${savedCount})`, icon: Bookmark },
                 ].map((link) => (
                   <NavLink
@@ -191,11 +221,29 @@ export function Header({ theme, onToggleTheme, onOpenSearch, savedCount }: Heade
               </div>
 
               <div className="space-y-1 pt-4 border-t border-white/10 text-xs text-white/75">
-                <Link to="/about" className="block rounded-lg px-3 py-2 hover:bg-white/10">About RajVideoBox</Link>
-                <Link to="/contact" className="block rounded-lg px-3 py-2 hover:bg-white/10">Contact</Link>
-                <Link to="/privacy-policy" className="block rounded-lg px-3 py-2 hover:bg-white/10">Privacy Policy</Link>
-                <Link to="/terms-and-conditions" className="block rounded-lg px-3 py-2 hover:bg-white/10">Terms &amp; Conditions</Link>
-                <Link to="/disclaimer" className="block rounded-lg px-3 py-2 hover:bg-white/10">Disclaimer</Link>
+                <Link
+                  to="/about-founder"
+                  className="flex items-center gap-2 rounded-lg px-3 py-2 hover:bg-white/10"
+                >
+                  <UserCheck className="h-3.5 w-3.5 text-[#22D3EE]" />
+                  About Founder
+                </Link>
+                <Link
+                  to="/contact"
+                  className="flex items-center gap-2 rounded-lg px-3 py-2 hover:bg-white/10"
+                >
+                  <Mail className="h-3.5 w-3.5 text-[#22D3EE]" />
+                  Contact Us
+                </Link>
+                <Link to="/privacy-policy" className="block rounded-lg px-3 py-2 hover:bg-white/10">
+                  Privacy Policy
+                </Link>
+                <Link to="/terms-and-conditions" className="block rounded-lg px-3 py-2 hover:bg-white/10">
+                  Terms &amp; Conditions
+                </Link>
+                <Link to="/disclaimer" className="block rounded-lg px-3 py-2 hover:bg-white/10">
+                  Disclaimer
+                </Link>
               </div>
             </div>
           </aside>
